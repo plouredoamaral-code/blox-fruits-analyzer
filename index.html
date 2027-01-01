@@ -286,7 +286,7 @@ function itemCategory(item){
  if(type==='tool')return 'Outros';
  if(type==='moveset'){
   const styles=['combat','dark step','electric','water kung fu','dragon breath','superhuman','death step','electric claw','dragon talon','godhuman','sharkman karate','sanguine art'];
-  const guns=['acidum rifle','bazooka','bizarre revolver','cannon','dual flintlock','flintlock','kabucha','magma blaster','musket','refined slingshot','slingshot','venom bow','dragonstorm'];
+  const guns=['acidum rifle','bazooka','bizarre revolver','cannon','dual flintlock','flintlock','kabucha','magma blaster','musket','refined slingshot','slingshot','venom bow','dragonstorm','soul guitar'];
   if(styles.includes(name))return 'Estilos de luta';
   if(guns.includes(name))return 'Armas';
   return 'Espadas';
@@ -323,7 +323,7 @@ function renderAccountDirectory(){
  document.getElementById('accountDirectory').innerHTML=rows.map(a=>{
   const r=raceCheck(a);
   const aggregate=(items)=>{const map=new Map();for(const raw of (Array.isArray(items)?items:[])){const x={...raw};const rawName=String(x.name||x.Name||x.displayName||x.itemName||'Item').trim();const fruit=x.type==='PhysicalMoveset'?fruitCatalog.find(([n])=>fruitMatches(rawName,n)):null;const name=fruit?fruit[0]:rawName;const type=String(x.type||'Other');const key=type+'|'+name.toLowerCase().replace(/\s+/g,' ');const old=map.get(key);if(old){old.quantity+=Number(x.quantity??1);if(Number(x.mastery||0)>Number(old.mastery||0))old.mastery=x.mastery;old.equipped=old.equipped||x.equipped}else map.set(key,{...x,name,type,quantity:Number(x.quantity??1)})}return [...map.values()].sort((x,y)=>x.name.localeCompare(y.name))};
-  const rawInventory=(a.inventory||[]).filter(x=>x.type!=='Material');
+  const rawInventory=(a.inventory||[]).filter(x=>x.type!=='Material'&&x.owned!==false);
   const materialSource=(Array.isArray(a.materials)&&a.materials.length?a.materials:(a.inventory||[]).filter(x=>x.type==='Material')).map(x=>({...x,type:'Material'}));
   const inventoryRows=aggregate([...rawInventory,...materialSource]);
   const categoryCounts=[...new Set(inventoryRows.map(itemCategory))];
