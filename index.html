@@ -523,7 +523,7 @@ function fruitInventoryForAccount(account){
 }
 function fruitDisplayImage(name){
  const src=imgUrl(name);
- const fallback='https://assets.empyreus.site/bloxfruits/fruits/'+(name==='Dragon East'?'East_Dragon':name==='Dragon West'?'West_Dragon':String(name).replace(/\s+/g,'_'))+'.png';
+ const fallback=bffrFruitImage(name);
  return '<img class="fruit-art" loading="lazy" decoding="async" src="'+src+'" data-fallback="'+fallback+'" alt="'+safeText(name)+'">';
 }
 function renderFruits(){
