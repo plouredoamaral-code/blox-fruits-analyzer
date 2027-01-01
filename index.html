@@ -660,42 +660,42 @@ function isChristmasInventoryItem(item){
 }
 function holidayItemImageFallback(name){
  const n=String(name||'').trim().toLowerCase();
+ const common='<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#263f5d"/><stop offset="1" stop-color="#101d31"/></linearGradient><linearGradient id="gold" x2="0" y2="1"><stop stop-color="#fff0a8"/><stop offset="1" stop-color="#bd8127"/></linearGradient><filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#050b14" flood-opacity=".55"/></filter></defs><rect x="4" y="4" width="128" height="128" rx="25" fill="url(#bg)" stroke="#536b85" stroke-width="2"/><circle cx="68" cy="68" r="53" fill="#ffffff" opacity=".035"/>';
  let art='';
- if(n==='christmas stocking'){
-  art='<path d="M43 16h42v48c0 12 7 17 18 23 10 8 8 25-4 31-12 6-35 4-49-5-14-8-19-21-12-35 5-9 5-18 5-28z" fill="#d52f42" stroke="#7e1827" stroke-width="5"/><path d="M39 12h51v20H39z" fill="#f7f0df" stroke="#c7bca8" stroke-width="4"/><path d="M51 34c-5 17 0 26-8 39" fill="none" stroke="#f5d4d7" stroke-width="5" stroke-linecap="round"/><path d="M93 22q15 1 11 15" fill="none" stroke="#e7d7ad" stroke-width="5" stroke-linecap="round"/><circle cx="101" cy="38" r="5" fill="#e8c55b"/>';
- }else if(n==='christmas ornament'){
-  art='<path d="M59 13h18v15H59z" fill="#d8b65e" stroke="#8d6d2c" stroke-width="4"/><path d="M64 13V7q4-6 9 0v6" fill="none" stroke="#d8b65e" stroke-width="4"/><circle cx="68" cy="72" r="43" fill="#c82e40" stroke="#f1c96d" stroke-width="5"/><path d="M42 46q25-18 51 1M37 83q30 24 62 0" fill="none" stroke="#f7e6b7" stroke-width="6" opacity=".9"/><ellipse cx="52" cy="48" rx="8" ry="13" fill="#fff" opacity=".42"/>';
- }else if(n==='candy'){
-  art='<path d="M45 107V42a24 24 0 0 1 48 0v10" fill="none" stroke="#f8f4e9" stroke-width="22" stroke-linecap="round"/><path d="M45 107V42a24 24 0 0 1 48 0v10" fill="none" stroke="#d52f42" stroke-width="22" stroke-linecap="round" stroke-dasharray="18 15"/><path d="M45 107V42a24 24 0 0 1 48 0v10" fill="none" stroke="#fff" stroke-width="22" stroke-linecap="round" stroke-dasharray="18 15" stroke-dashoffset="18"/>';
- }else if(n==='elf hat'||n==='santa hat'){
-  const green=n==='elf hat';
-  art='<path d="M24 91Q48 20 100 23q-2 38 11 67z" fill="'+(green?'#258b50':'#d52f42')+'" stroke="#742131" stroke-width="5"/><path d="M24 90q42-12 87 1l-2 22q-41 12-85-1z" fill="#f7f0df" stroke="#c6bca7" stroke-width="4"/><circle cx="100" cy="24" r="10" fill="#f1d16f" stroke="#a47c31" stroke-width="3"/><path d="M49 60q22-16 44-20" stroke="#ffffff" stroke-width="5" fill="none" opacity=".45"/>';
- }else if(n==='frosty helmet'||n==='peppermint helmet'){
-  art='<path d="M24 91V66q0-43 44-48 44 4 44 48v25z" fill="#d62e41" stroke="#812130" stroke-width="5"/><path d="M29 62h78M39 24l16 70M95 24L79 94" stroke="#f7f0df" stroke-width="9"/><path d="M37 93h62v17H37z" fill="#f7f0df" stroke="#b9b2a4" stroke-width="4"/><circle cx="68" cy="8" r="6" fill="#80dcf4"/>';
- }else if(n==='gingerbread crown'){
-  art='<path d="M20 93l10-54 24 22 15-40 18 40 24-22 10 54z" fill="#ad713d" stroke="#6a3c24" stroke-width="5" stroke-linejoin="round"/><path d="M20 91h101v23H20z" fill="#f1e4cb" stroke="#ad713d" stroke-width="5"/><circle cx="44" cy="85" r="4" fill="#d9484c"/><circle cx="68" cy="85" r="4" fill="#4d9b60"/><circle cx="92" cy="85" r="4" fill="#d9484c"/><path d="M33 53q9 9 18 1M82 54q9 7 17-1" fill="none" stroke="#fff0d1" stroke-width="5" stroke-linecap="round"/>';
+ if(n==='frosty helmet'){
+  art='<g filter="url(#shadow)"><path d="M25 78Q23 32 66 25q44 1 46 53l-8 25H34z" fill="#dceafa" stroke="#7899bd" stroke-width="5"/><path d="M25 75q43-18 88 0l-3 19q-41 14-82 0z" fill="#17375c" stroke="#8eb4df" stroke-width="4"/><path d="M36 38q31-23 62 0l-5 15H40z" fill="#14253e" stroke="#8aa8c8" stroke-width="4"/><path d="M37 31q29-18 57 0" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/><path d="M68 40v19m-9-10h18m-15-7 12 14m0-14L62 53" stroke="#9ce4ff" stroke-width="3" stroke-linecap="round"/><path d="M43 91q25 10 50 0" fill="none" stroke="#c5e8ff" stroke-width="5" stroke-linecap="round"/></g>';
+ }else if(n==='peppermint helmet'){
+  art='<g filter="url(#shadow)"><path d="M23 91Q25 35 67 27q43 5 46 64l-10 14H34z" fill="#f7f1e8" stroke="#c9d4e0" stroke-width="5"/><path d="M29 77l18-38 13 5-17 42zm39-48 15 4-17 49-15-4zm30 14 13 15-13 32-13-7z" fill="#d63245"/><path d="M23 88q44-14 91 0l-3 18q-43 12-85 0z" fill="#f8f3e8" stroke="#c6d1dd" stroke-width="4"/><circle cx="34" cy="74" r="12" fill="#f8f3e8" stroke="#d63245" stroke-width="4"/><path d="M34 64v20m-10-10h20m-17-7 14 14m0-14L27 78" stroke="#d63245" stroke-width="3"/></g>';
  }else if(n==='red ribbon'){
-  art='<path d="M67 55C39 12 12 29 24 57q12 22 43 8-20 36-31 43 33 4 40-37 7 41 40 37-11-7-31-43 31 14 43-8 12-28-19-28-16 0-32 26z" fill="#d82e43" stroke="#7d1b2d" stroke-width="5"/><circle cx="68" cy="64" r="12" fill="#f5cf64" stroke="#976d24" stroke-width="4"/>';
- }else if(n==='holiday cloak'){
-  art='<path d="M43 25q25-22 50 0l26 83q-49 18-98 0z" fill="#c52f42" stroke="#7d1a2c" stroke-width="5"/><path d="M43 25q25-22 50 0l-9 17H52z" fill="#f7f0df" stroke="#c7bca8" stroke-width="4"/><path d="M42 81q27 12 54 0" fill="none" stroke="#f5d6d7" stroke-width="6"/>';
- }else{
-  art='<path d="M31 94l17-35 20 14 21-34 9 55z" fill="#855a33" stroke="#50351f" stroke-width="5"/><path d="M39 93q-3-31 14-42M98 91q4-31-13-45" fill="none" stroke="#d7c29a" stroke-width="7" stroke-linecap="round"/>';
- }
- const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 136 136"><defs><radialGradient id="bg"><stop stop-color="#294261"/><stop offset="1" stop-color="#152338"/></radialGradient></defs><rect x="4" y="4" width="128" height="128" rx="24" fill="url(#bg)" stroke="#3d5878" stroke-width="3"/><g stroke-linecap="round" stroke-linejoin="round">'+art+'</g></svg>';
+  art='<g filter="url(#shadow)"><path d="M63 60Q27 13 17 37q-9 26 42 39-34 27-20 39 17 13 34-36 20 46 38 33 14-12-21-37 50-15 39-39-11-24-49 24z" fill="#c9233d" stroke="#8d172b" stroke-width="4"/><path d="M63 62Q38 34 28 39m46 23q28-27 39-22" fill="none" stroke="#ff9ba6" stroke-width="4" stroke-linecap="round"/><path d="M62 65l-9 54 17-11 12 12-8-57" fill="#b91f35" stroke="#81172a" stroke-width="3"/><circle cx="67" cy="66" r="13" fill="url(#gold)" stroke="#94631f" stroke-width="3"/><circle cx="51" cy="61" r="5" fill="#268c4e"/><circle cx="83" cy="61" r="5" fill="#268c4e"/></g>';
+ }else if(n==='elf hat'){
+  art='<g filter="url(#shadow)"><path d="M25 91Q32 43 73 19q-2 29 25 38 13 9 10 34z" fill="#23864c" stroke="#145b36" stroke-width="5"/><path d="M72 21q7 27 27 36" fill="none" stroke="#65c982" stroke-width="5" stroke-linecap="round"/><path d="M22 87q45-13 93 0l-3 23q-45 13-87 0z" fill="#f7f0df" stroke="#c9c1b4" stroke-width="4"/><circle cx="101" cy="60" r="9" fill="url(#gold)" stroke="#94631f" stroke-width="3"/><path d="M37 92q28 8 60 0" fill="none" stroke="#fff" stroke-width="4" opacity=".8"/></g>';
+ }else if(n==='santa hat'){
+  art='<g filter="url(#shadow)"><path d="M24 94Q38 38 75 29q27 0 34 65z" fill="#c92b3d" stroke="#831d2c" stroke-width="5"/><path d="M37 69q22-25 57-27" fill="none" stroke="#f47b86" stroke-width="5" stroke-linecap="round"/><path d="M20 88q47-14 97 0l-3 25q-46 13-91 0z" fill="#f7f1e6" stroke="#c9c0b3" stroke-width="4"/><circle cx="108" cy="31" r="13" fill="#fff" stroke="#d8d2c8" stroke-width="4"/></g>';
+ }else if(n==='christmas ornament'){
+  art='<g filter="url(#shadow)"><path d="M58 25V15q10-9 20 0v10" fill="none" stroke="url(#gold)" stroke-width="5"/><path d="M57 23h22v12H57z" fill="url(#gold)" stroke="#8d6424" stroke-width="3"/><circle cx="68" cy="75" r="42" fill="#bd2438" stroke="url(#gold)" stroke-width="5"/><path d="M39 58q29-19 58 0M34 83q34 22 68 0" fill="none" stroke="#f4d77d" stroke-width="5"/><path d="M68 45v57m-13-44 13-13 13 13m-26 25 13 13 13-13" fill="none" stroke="#f9e8b0" stroke-width="3"/><ellipse cx="51" cy="51" rx="7" ry="12" fill="#fff" opacity=".28"/></g>';
+ }else if(n==='christmas stocking'){
+  art='<g filter="url(#shadow)"><path d="M47 26h45v49q0 14 19 24 8 8 1 19-10 15-38 7-34-10-28-37 3-14 3-29z" fill="#bd293d" stroke="#7e1b2d" stroke-width="5"/><path d="M41 21h57v20H41z" fill="#f4eee2" stroke="#c7bfb2" stroke-width="4"/><path d="M51 43q-5 23-2 37" fill="none" stroke="#f27c88" stroke-width="5" stroke-linecap="round"/><path d="M91 23q18-5 17 13" fill="none" stroke="url(#gold)" stroke-width="4"/><path d="M70 79q10-13 20 0-10 14-20 0" fill="#26864b"/><circle cx="83" cy="76" r="5" fill="#bd293d"/><circle cx="93" cy="82" r="5" fill="#bd293d"/></g>';
+ }else if(n==='gingerbread crown'){
+  art='<g filter="url(#shadow)"><path d="M22 96l7-52 23 19 16-36 18 36 23-19 7 52q-47 20-94 0z" fill="#a96b35" stroke="#633c24" stroke-width="5"/><path d="M29 51q11 7 23 15 16-37 16-37 16 37 18 37 12-9 23-15" fill="none" stroke="#fff0d5" stroke-width="6" stroke-linecap="round"/><path d="M29 93q39 15 78 0" fill="none" stroke="#fff0d5" stroke-width="5"/><circle cx="47" cy="82" r="6" fill="#d62f45"/><circle cx="68" cy="88" r="6" fill="#258b50"/><circle cx="90" cy="82" r="6" fill="#d62f45"/><circle cx="68" cy="57" r="5" fill="url(#gold)"/></g>';
+ }else if(n==='krampus antlers crown'){
+  art='<g filter="url(#shadow)"><path d="M23 84q-13-32-2-50 20 8 25 32-2-35 16-48 17 18 10 47 11-31 31-35 12 27-7 56" fill="none" stroke="#8b5a35" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 82q46-25 92 0l-8 25q-38 14-76 0z" fill="#174b35" stroke="#0c2c22" stroke-width="5"/><path d="M28 83q40-19 80 0" fill="none" stroke="#4b9b56" stroke-width="7"/><circle cx="43" cy="83" r="6" fill="#bd2638"/><circle cx="67" cy="74" r="6" fill="#bd2638"/><circle cx="91" cy="83" r="6" fill="#bd2638"/><path d="M57 98l11-7 11 7-11 11z" fill="#a9d9ff" stroke="#d5edff" stroke-width="3"/><path d="M62 99l6-5 6 5-6 6z" fill="#d62d42"/></g>';
+ }else return '';
+ const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 136 136">'+common+art+'</svg>';
  return 'data:image/svg+xml;charset=UTF-8,'+encodeURIComponent(svg);
 }
 const verifiedChristmasImageSources={
  'candy':'https://bffr.fr/wiki/assets/img/candy/card-400.webp',
- 'christmas ornament':'https://bffr.fr/wiki/assets/img/christmas-ornament/card-400.webp',
- 'christmas stocking':'https://bffr.fr/wiki/assets/img/christmas-stocking/card-400.webp',
- 'elf hat':'https://bffr.fr/wiki/assets/img/elf-hat/card-400.webp',
- 'frosty helmet':'https://asset.gamersberg.com/blox-fruits/extra/frostyhelmet.webp',
- 'gingerbread crown':'https://bffr.fr/wiki/assets/img/gingerbread-crown/card-400.webp',
+ 'christmas ornament':holidayItemImageFallback('christmas ornament'),
+ 'christmas stocking':holidayItemImageFallback('christmas stocking'),
+ 'elf hat':holidayItemImageFallback('elf hat'),
+ 'frosty helmet':holidayItemImageFallback('frosty helmet'),
+ 'gingerbread crown':holidayItemImageFallback('gingerbread crown'),
  'holiday cloak':'https://bloxfruitsdatabase.com/item-images/holiday-cloak.webp?v=3',
- 'krampus antlers crown':'https://bffr.fr/wiki/assets/img/krampus-antlers-crown/card-400.webp',
- 'peppermint helmet':'https://bffr.fr/wiki/assets/img/peppermint-helmet/card-400.webp',
- 'red ribbon':'https://bffr.fr/wiki/assets/img/red-ribbon/card-400.webp',
- 'santa hat':'https://bffr.fr/wiki/assets/img/santa-hat/card-400.webp'
+ 'krampus antlers crown':holidayItemImageFallback('krampus antlers crown'),
+ 'peppermint helmet':holidayItemImageFallback('peppermint helmet'),
+ 'red ribbon':holidayItemImageFallback('red ribbon'),
+ 'santa hat':holidayItemImageFallback('santa hat')
 };
 function inventoryImage(item){
  const name=String(item.name||'').trim(),type=String(item.type||'').toLowerCase(),fruit=normalizeFruitRecord(name),category=itemCategory(item);
