@@ -329,7 +329,7 @@ function renderAccountDirectory(){
   const categoryCounts=[...new Set(inventoryRows.map(itemCategory))];
   const cards=inventoryRows.map((item,index)=>{
    const src=inventoryImage(item),qty=Number(item.quantity??1),mastery=item.mastery===undefined||item.mastery===null?null:Number(item.mastery);
-   const img=src?'<img class="inventory-item-art" loading="lazy" src="'+src+'" alt="'+safeText(item.name)+'" onerror="this.outerHTML=\\'<div class=&quot;inventory-item-art-fallback&quot;>✦</div>\\'">':'<div class="inventory-item-art-fallback">✦</div>';
+   const img=src?'<img class="inventory-item-art" loading="lazy" src="'+src+'" alt="'+safeText(item.name)+'" onerror="this.outerHTML=\'<div class=&quot;inventory-item-art-fallback&quot;>✦</div>\'">':'<div class="inventory-item-art-fallback">✦</div>';
    const chips='<span class="inventory-chip">'+safeText(itemCategory(item))+'</span>'+((qty>1||item.type==='Material')?'<span class="inventory-chip">×'+qty.toLocaleString('pt-BR')+'</span>':'')+(mastery!==null&&Number.isFinite(mastery)?'<span class="inventory-chip mastery">Maestria '+mastery.toLocaleString('pt-BR')+'</span>':'')+(item.equipped?'<span class="inventory-chip equipped">Equipado</span>':'');
    return '<article class="inventory-item" data-inventory-category="'+safeText(itemCategory(item))+'">'+img+'<div class="inventory-item-name">'+safeText(item.name)+'</div><div class="inventory-item-meta">'+chips+'</div><details><summary>Detalhes</summary><p>'+safeText(inventoryDetails(item))+'<br>ID: '+safeText(item.id||'—')+' · Tipo: '+safeText(item.type||'—')+'</p></details></article>';
   }).join('');
