@@ -684,8 +684,27 @@ function holidayItemImageFallback(name){
  const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 136 136"><defs><radialGradient id="bg"><stop stop-color="#294261"/><stop offset="1" stop-color="#152338"/></radialGradient></defs><rect x="4" y="4" width="128" height="128" rx="24" fill="url(#bg)" stroke="#3d5878" stroke-width="3"/><g stroke-linecap="round" stroke-linejoin="round">'+art+'</g></svg>';
  return 'data:image/svg+xml;charset=UTF-8,'+encodeURIComponent(svg);
 }
+const verifiedChristmasImageSources={
+ 'candy':'https://bffr.fr/wiki/assets/img/candy/card-400.webp',
+ 'christmas ornament':'https://bffr.fr/wiki/assets/img/christmas-ornament/card-400.webp',
+ 'christmas stocking':'https://bffr.fr/wiki/assets/img/christmas-stocking/card-400.webp',
+ 'elf hat':'https://bffr.fr/wiki/assets/img/elf-hat/card-400.webp',
+ 'frosty helmet':'https://asset.gamersberg.com/blox-fruits/extra/frostyhelmet.webp',
+ 'gingerbread crown':'https://bffr.fr/wiki/assets/img/gingerbread-crown/card-400.webp',
+ 'holiday cloak':'https://bloxfruitsdatabase.com/item-images/holiday-cloak.webp?v=3',
+ 'krampus antlers crown':'https://bffr.fr/wiki/assets/img/krampus-antlers-crown/card-400.webp',
+ 'peppermint helmet':'https://bffr.fr/wiki/assets/img/peppermint-helmet/card-400.webp',
+ 'red ribbon':'https://bffr.fr/wiki/assets/img/red-ribbon/card-400.webp',
+ 'santa hat':'https://bffr.fr/wiki/assets/img/santa-hat/card-400.webp'
+};
+const verifiedChristmasImageBackups={
+ 'holiday cloak':'https://bffr.fr/wiki/assets/img/holiday-cloak/card-400.webp',
+ 'frosty helmet':'https://bloxfruitsninja.com/_astro/accessory-frosty-helmet-cover.kmt50qcL_ZE6OJY.webp'
+};
 function inventoryImage(item){
  const name=String(item.name||'').trim(),type=String(item.type||'').toLowerCase(),fruit=normalizeFruitRecord(name),category=itemCategory(item);
+ const normalizedName=name.toLowerCase();
+ if(verifiedChristmasImageSources[normalizedName])return verifiedChristmasImageSources[normalizedName];
  const styleKey=Object.keys(styleImages).find(k=>k.toLowerCase()===name.toLowerCase());
  if(type==='material'||category==='Materiais')return materialImgUrl(name)||bffrCardImage(name);
  if(type==='race'||category==='Raças')return imageFromMap(raceImages,name)||bffrCardImage(name);
@@ -699,8 +718,9 @@ function inventoryImage(item){
  return bffrCardImage(name);
 }
 function inventoryImageFallback(item){
- const name=String(item.name||'').trim(),category=itemCategory(item);
- if(isChristmasInventoryItem(item))return holidayItemImageFallback(name);
+ const name=String(item.name||'').trim(),normalizedName=name.toLowerCase(),category=itemCategory(item);
+ if(verifiedChristmasImageBackups[normalizedName])return verifiedChristmasImageBackups[normalizedName];
+ if(isChristmasInventoryItem(item))return '';
  const primary=inventoryImage(item);
  const alternate=bffrCardImage(category==='Espadas'||category==='Armas'?(name.toLowerCase()==='soul guitar'?'Skull Guitar':name):name);
  if(alternate&&alternate!==primary)return alternate;
