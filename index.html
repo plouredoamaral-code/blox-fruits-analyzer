@@ -555,8 +555,20 @@ function renderOverview(){
  document.querySelector('.side-bottom strong').textContent=online?'Scanner conectado':'Scanner sem sinal';
  document.querySelector('.top-status').innerHTML='<span class="status-dot"></span> '+(online?'Scanner conectado':'Aguardando scanner');
 }
+function resolveSea(sea,level){
+ const value=String(sea??'').trim().toLowerCase();
+ if(value==='sea 1'||value==='first sea'||value==='1º mar'||value==='primeiro mar')return 'Sea 1';
+ if(value==='sea 2'||value==='second sea'||value==='2º mar'||value==='segundo mar')return 'Sea 2';
+ if(value==='sea 3'||value==='third sea'||value==='3º mar'||value==='terceiro mar')return 'Sea 3';
+ if(value&&value!=='unknown'&&value!=='desconhecido'&&value!=='null')return sea;
+ const n=Number(level);
+ if(!Number.isFinite(n)||n<=0)return sea||'Desconhecido';
+ if(n<700)return 'Sea 1';
+ if(n<1500)return 'Sea 2';
+ return 'Sea 3';
+}
 let accountsLoading=false;
-async function loadAccounts(){if(accountsLoading)return;accountsLoading=true;try{const r=await fetch(SUPABASE_URL+'/rest/v1/bfa_accounts?select=*&order=updated_at.desc',{headers:{apikey:SUPABASE_KEY,Authorization:'Bearer '+SUPABASE_KEY}});if(!r.ok)throw new Error('API '+r.status);const rows=await r.json();accounts=rows.map(x=>({account_id:x.account_id,name:x.name,level:x.level||0,sea:x.sea,beli:x.beli,fragments:x.fragments,race:x.race,fruit:x.fruit,payload:x.payload||{},beli:x.beli,fragments:x.fragments,last_seen:x.last_seen,inventory:Array.isArray(x.inventory)?x.inventory:[],materials:x.materials||[],status:status(x)}));const active=document.querySelector('[data-tab].active')?.dataset.tab;if(active)queueTabRender(active)}catch(e){console.warn('Blox Analyzer API:',e)}finally{accountsLoading=false}}
+async function loadAccounts(){if(accountsLoading)return;accountsLoading=true;try{const r=await fetch(SUPABASE_URL+'/rest/v1/bfa_accounts?select=*&order=updated_at.desc',{headers:{apikey:SUPABASE_KEY,Authorization:'Bearer '+SUPABASE_KEY}});if(!r.ok)throw new Error('API '+r.status);const rows=await r.json();accounts=rows.map(x=>({account_id:x.account_id,name:x.name,level:x.level||0,sea:resolveSea(x.sea,x.level),beli:x.beli,fragments:x.fragments,race:x.race,fruit:x.fruit,payload:x.payload||{},beli:x.beli,fragments:x.fragments,last_seen:x.last_seen,inventory:Array.isArray(x.inventory)?x.inventory:[],materials:x.materials||[],status:status(x)}));const active=document.querySelector('[data-tab].active')?.dataset.tab;if(active)queueTabRender(active)}catch(e){console.warn('Blox Analyzer API:',e)}finally{accountsLoading=false}}
 
 function safeText(v){return String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;")}
 function raceCheck(a){
