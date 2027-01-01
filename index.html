@@ -641,17 +641,7 @@ function inventoryImageFallback(item){
  if(cat==='Estilos de luta')return itemLegacyImage(item)||bffrCardImage(name);
  return itemLegacyImage(item)||bffrCardImage(name);
 }
-function inventoryDetails(item){
- const parts=[];
- if(itemCategory(item)!=='Acessórios')return '';
- if(Number.isFinite(Number(item.accessoryLevel))&&item.accessoryLevel!==undefined)parts.push('Nível: '+Number(item.accessoryLevel).toLocaleString('pt-BR'));
- if(Number.isFinite(Number(item.accessoryGrade))&&item.accessoryGrade!==undefined)parts.push('Grau: '+Number(item.accessoryGrade).toLocaleString('pt-BR'));
- if(Number.isFinite(Number(item.accessoryExp))&&item.accessoryExp!==undefined)parts.push('EXP: '+Number(item.accessoryExp).toLocaleString('pt-BR'));
- if(Number.isFinite(Number(item.upgradeCount))&&item.upgradeCount!==undefined)parts.push('Melhorias: '+Number(item.upgradeCount).toLocaleString('pt-BR'));
- const mods=Array.isArray(item.accessoryModifiers)?item.accessoryModifiers.map(x=>typeof x==='string'?x:(x.name||x.label||'')).filter(Boolean):String(item.accessoryModifiers||'').split(',').map(x=>x.trim()).filter(Boolean);
- if(mods.length)parts.push('Modificadores: '+mods.join(', '));
- return parts.join(' · ');
-}
+function inventoryDetails(){return ''}
 function renderAccountDirectory(){
  const hidden=new Set(JSON.parse(localStorage.getItem('bfa_hidden_accounts')||'[]'));
  const visible=accounts.filter(a=>!hidden.has(a.account_id));
@@ -705,6 +695,6 @@ function renderAccountDirectory(){
 document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));['overview','fruits','accounts','explore','scanner'].forEach(id=>document.getElementById(id).classList.toggle('hidden',id!==b.dataset.tab));document.getElementById('heading').textContent=b.textContent.trim();if(b.dataset.tab!=='accounts')document.getElementById('results').classList.add('hidden');if(b.dataset.tab==='explore')renderAccountDirectory()}));
 ['categorySearch','categorySort'].forEach(id=>document.getElementById(id).addEventListener(id==='categorySearch'?'input':'change',renderCategories));
 document.getElementById('fruitSearch').addEventListener('input',renderFruits);document.getElementById('accountSearch').addEventListener('input',renderAccountDirectory);document.getElementById('accountStatus').addEventListener('change',renderAccountDirectory);document.getElementById('accountSearch').addEventListener('input',renderAccountDirectory);document.getElementById('accountStatus').addEventListener('change',renderAccountDirectory);
-renderCategories();renderFruits();renderAccountDirectory();loadAccounts();setInterval(loadAccounts,10000);
+renderCategories();renderFruits();renderAccountDirectory();loadAccounts();setInterval(loadAccounts,30000);
 </script>
 </body></html>
