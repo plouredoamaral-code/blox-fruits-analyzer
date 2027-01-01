@@ -54,6 +54,7 @@
   <button class="active" data-tab="overview"><span class="nav-icon">▦</span>Visão geral</button>
   <button data-tab="fruits"><span class="nav-icon">✦</span>Controle de frutas</button>
   <button data-tab="accounts"><span class="nav-icon">▣</span>Controle de contas</button>
+  <button data-tab="scanner"><span class="nav-icon">⌘</span>Scanner / API</button>
  </nav>
  <div class="side-bottom"><div><span class="live-dot"></span><strong>Scanner não conectado</strong></div><p>Os dados aparecerão aqui assim que a integração com o scanner estiver ativa.</p></div>
 </aside>
@@ -98,6 +99,21 @@
   <div id="categoryGrid" class="category-grid"></div>
   <div id="results" class="account-results hidden"></div>
   <div class="footer-note">A contagem ficará em zero até o scanner enviar os dados reais. Nenhuma conta fictícia é exibida como disponível.</div>
+ </section>
+ <section id="scanner" class="hidden">
+  <div class="hero"><div class="hero-label">Conexão do jogo</div><h2>Scanner & API</h2><p>O scanner coleta os dados da conta ativa, envia o relatório ao backend e mantém o status atualizado com heartbeat a cada cinco segundos.</p></div>
+  <div class="stats">
+   <div class="stat"><div class="stat-top">API <span class="stat-icon">⌁</span></div><div class="stat-value" style="font-size:17px">Ativa</div><div class="stat-note">Edge Function publicada</div></div>
+   <div class="stat"><div class="stat-top">Banco <span class="stat-icon">▤</span></div><div class="stat-value" style="font-size:17px">Conectado</div><div class="stat-note">Supabase · São Paulo</div></div>
+   <div class="stat"><div class="stat-top">Versão do scanner <span class="stat-icon">↗</span></div><div class="stat-value">17</div><div class="stat-note">Rascunho em validação</div></div>
+   <div class="stat"><div class="stat-top">Heartbeat <span class="stat-icon">◉</span></div><div class="stat-value">5s</div><div class="stat-note">Intervalo configurado</div></div>
+  </div>
+  <div class="panel">
+   <div class="section-head" style="margin-top:0"><div><h3>Instalação do scanner</h3><p>O script está salvo no ScriptNow. A versão 17 foi preparada como rascunho.</p></div></div>
+   <p class="muted" style="line-height:1.6">A versão pública ainda está na v4. A v17 envia inventário e heartbeat para esta API, mas permanece em rascunho até a validação de uma chamada real pelo executor. Não use o loadstring antigo esperando envio ao banco: ele ainda não contém essa integração.</p>
+   <div class="toolbar"><a class="view-btn" style="text-decoration:none;display:inline-block" href="https://scriptnow.net/dashboard/scripts/f3fc41ee-c3f4-4288-b09a-cd4c5ec1f0a3/versions" target="_blank" rel="noopener">Abrir versões do scanner ↗</a><a class="view-btn" style="text-decoration:none;display:inline-block" href="https://scriptnow.net/dashboard/scripts/f3fc41ee-c3f4-4288-b09a-cd4c5ec1f0a3" target="_blank" rel="noopener">Abrir painel ScriptNow ↗</a></div>
+   <div class="footer-note">A chave de ingestão não é exibida nesta página. Ela é usada pelo script e validada no backend; se vazar, pode ser revogada e substituída.</div>
+  </div>
  </section>
 </main>
 </div>
