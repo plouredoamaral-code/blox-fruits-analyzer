@@ -202,7 +202,6 @@ html,body{max-width:100%;overflow-x:hidden!important}
 
 .inventory-item[data-inventory-category="Espadas"] .inventory-item-art,
 .inventory-item[data-inventory-category="Armas"] .inventory-item-art{filter:none}
-.inventory-item-art.skull-guitar-art{display:block;height:158px!important;min-height:158px!important;width:100%!important;max-width:100%!important;margin:0 auto!important;padding:0!important;object-fit:contain!important;object-position:center center!important;background:transparent!important;filter:drop-shadow(0 5px 12px #0008)}
 
 .inventory-chip.ownership-pending-chip{background:#342b19;border-color:#7a6337;color:#f0d38e}
 
@@ -213,13 +212,11 @@ html,body{max-width:100%;overflow-x:hidden!important}
  .inventory-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:11px}
  .inventory-item{padding:13px;gap:9px}
  .inventory-item-art{height:108px}
- .inventory-item-art.skull-guitar-art{height:108px;width:100%;max-width:100%;object-fit:contain}
  .inventory-item-name{font-size:12px}
  .fruit-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:11px}
  .fruit-card{min-height:138px;padding:12px}
  .fruit-art{width:64px;height:64px}
 }
-.app{align-items:flex-start}.sidebar{align-self:flex-start;flex-shrink:0;user-select:none;-webkit-user-drag:none;touch-action:pan-y}.nav,.nav button{min-width:0;flex-shrink:0}.nav button{user-select:none;-webkit-user-drag:none}.account-card h3{font-size:17px}.account-summary span,.detail-grid>div{font-size:13px;padding:10px}.account-summary b,.detail-grid b{font-size:10px}.account-id{display:none}.inventory-item-name{font-size:13px}.inventory-item summary{font-size:11px}.inventory-item details p{font-size:11px}.fruit-page-head .filter{min-width:170px}@media screen and (orientation:landscape) and (min-width:681px) and (max-height:1100px){.inventory-grid,.fruit-grid{grid-template-columns:repeat(5,minmax(0,1fr))}.inventory-item{min-width:0;padding:11px}.inventory-item-art,.inventory-item-art-fallback{height:108px;width:100%}.inventory-item-art.skull-guitar-art{height:108px;width:100%;max-width:100%;object-fit:contain}}@media(max-width:680px){.fruit-page-head .filter{width:100%;min-height:42px}}
 /* BFA refinement: stable navigation, clearer account cards and consistent imagery. */
 .brand-mark{width:40px;height:40px;flex:0 0 40px;display:grid;place-items:center;overflow:hidden}
 .brand-mark svg{display:block;width:40px;height:40px}
@@ -246,10 +243,6 @@ html,body{max-width:100%;overflow-x:hidden!important}
 .inventory-item[data-inventory-category="Armas"] .inventory-item-art,
 .inventory-item[data-inventory-category="Acessórios"] .inventory-item-art,
 .inventory-item[data-inventory-category="Materiais"] .inventory-item-art{object-fit:contain;image-rendering:auto;filter:drop-shadow(0 5px 9px #0006)}
-.inventory-item.skull-guitar-card{min-height:238px!important;padding:14px!important;gap:9px!important}
-.inventory-item.skull-guitar-card .skull-guitar-art{height:145px!important;width:100%!important;max-width:100%!important;object-fit:contain!important;object-position:center!important;margin:0 auto!important;background:transparent!important;filter:drop-shadow(0 6px 13px #0009)!important}
-.inventory-item.skull-guitar-card .inventory-item-name{font-size:14px!important;font-weight:800}
-.inventory-item.skull-guitar-card .inventory-item-meta{min-height:20px}
 .inventory-item-art{height:122px}
 @media(min-width:681px) and (max-width:1100px){
  #fruitGrid.fruit-grid,.inventory-grid{grid-template-columns:repeat(5,minmax(0,1fr))!important}
@@ -265,8 +258,6 @@ html,body{max-width:100%;overflow-x:hidden!important}
  #fruitGrid .fruit-name{font-size:10px}
  .inventory-item{min-width:0}
  .inventory-item-art{height:92px}
- .inventory-item.skull-guitar-card{min-height:205px!important}
- .inventory-item.skull-guitar-card .skull-guitar-art{height:126px!important}
 }
 @media(max-width:680px){
  .recent-accounts-grid{grid-template-columns:minmax(0,1fr)}
@@ -274,8 +265,6 @@ html,body{max-width:100%;overflow-x:hidden!important}
  .account-card h3{font-size:17px}
  .account-summary span{font-size:12px;padding:7px 8px}
  .inventory-item-art{height:104px}
- .inventory-item.skull-guitar-card{min-height:215px!important}
- .inventory-item.skull-guitar-card .skull-guitar-art{height:128px!important}
 }
 @media(max-width:680px) and (orientation:landscape){
  #fruitGrid.fruit-grid{grid-template-columns:repeat(5,minmax(0,1fr))!important}
@@ -300,13 +289,7 @@ html,body{max-width:100%;overflow-x:hidden!important}
 /* Inventário: arte de referência real, sem SVG genérico para itens sazonais. */
 .inventory-filter{display:inline-flex!important;align-items:center;gap:7px}
 .inventory-filter-count{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;border-radius:6px;background:#20354f;color:#dcecff;font-size:10px;font-weight:800;line-height:1}
-.inventory-item.skull-guitar-card{min-height:260px!important;padding:13px!important;gap:9px!important}
-.inventory-item.skull-guitar-card .skull-guitar-art{display:block!important;width:100%!important;height:158px!important;min-height:158px!important;max-width:100%!important;object-fit:contain!important;object-position:center center!important;margin:0 auto!important;padding:2px!important;background:transparent!important;filter:drop-shadow(0 7px 12px #0009)!important}
-.inventory-item.skull-guitar-card .inventory-item-name{font-size:14px!important;font-weight:800;line-height:1.25}
-.inventory-item.skull-guitar-card .inventory-item-meta{min-height:22px}
 @media(max-width:680px){
- .inventory-item.skull-guitar-card{min-height:238px!important}
- .inventory-item.skull-guitar-card .skull-guitar-art{height:142px!important;min-height:142px!important}
 }
 
 
@@ -637,9 +620,9 @@ function itemLegacyImage(item){const name=String(item.name||"");const type=Strin
 function inventoryImage(item){
  const name=String(item.name||'').trim(),type=String(item.type||'').toLowerCase(),fruit=normalizeFruitRecord(name),category=itemCategory(item);
  const styleKey=Object.keys(styleImages).find(k=>k.toLowerCase()===name.toLowerCase());
- if(name==='Skull Guitar'||name==='Soul Guitar')return 'https://bffr.fr/wiki/assets/img/skull-guitar/card-400.webp';
- if(name==='Christmas Stocking')return 'https://bloxfruitswiki.org/wiki/Special:FilePath/Christmas_Stocking.png';
-  if(name==='Christmas Ornament')return 'https://bloxfruitswiki.org/wiki/Special:FilePath/Christmas_Ornament.png';
+ if(name==='Skull Guitar'||name==='Soul Guitar')return 'https://bloxfruitswiki.org/wiki/Special:FilePath/Skull_Guitar.png?width=400';
+ if(name==='Christmas Stocking')return 'https://bffr.fr/wiki/assets/img/christmas-stocking/card-400.webp';
+  if(name==='Christmas Ornament')return 'https://bffr.fr/wiki/assets/img/christmas-ornament/card-400.webp';
  if(type==='material')return bffrCardImage(name);
  if(type==='race')return bffrCardImage(name);
  if(type==='accessory'||type==='wear'||category==='Acessórios')return bffrCardImage(name);
@@ -696,9 +679,9 @@ function renderAccountDirectory(){
   const hasChristmasMaterials=inventoryRows.some(item=>['Christmas Stocking','Christmas Ornament'].includes(String(item.name||'').trim()));const activeCategory=hasChristmasMaterials&&categoryCounts.includes('Materiais')?'Materiais':categoryCounts.includes('Frutas')?'Frutas':categoryCounts[0];
   const cards=inventoryRows.map((item,index)=>{
    const src=inventoryImage(item),qty=itemCategory(item)==='Frutas'?1:Number(item.quantity??1),mastery=item.mastery===undefined||item.mastery===null?null:Number(item.mastery);
-   const fallback=inventoryImageFallback(item),isVerifiedHoliday=['Christmas Stocking','Christmas Ornament'].includes(String(item.name||'')),isSkull=item.name==='Skull Guitar'||item.name==='Soul Guitar',fallback2=isVerifiedHoliday?'':'https://blox-fruits.fandom.com/wiki/Special:FilePath/'+encodeURIComponent(String(item.name||'').replaceAll(' ','_'))+'?width=320';const fallbackClass='';const imgClass='inventory-item-art'+(item.name==='Skull Guitar'||item.name==='Soul Guitar'?' skull-guitar-art':'');const fallback3='';const img=src?'<img class="'+imgClass+'" loading="lazy" decoding="async" src="'+src+'" data-fallback="'+fallback+'" data-fallback2="'+fallback2+'" data-fallback3="'+fallback3+'" data-fallback-class="'+fallbackClass+'" alt="'+safeText(item.name)+'">':'<div class="inventory-item-art-fallback">✦</div>';
+   const fallback=inventoryImageFallback(item),isVerifiedHoliday=['Christmas Stocking','Christmas Ornament'].includes(String(item.name||'')),isSkull=item.name==='Skull Guitar'||item.name==='Soul Guitar',fallback2=isVerifiedHoliday?'':'https://blox-fruits.fandom.com/wiki/Special:FilePath/'+encodeURIComponent(String(item.name||'').replaceAll(' ','_'))+'?width=320';const fallbackClass='';const imgClass='inventory-item-art';const fallback3='';const img=src?'<img class="'+imgClass+'" loading="lazy" decoding="async" src="'+src+'" data-fallback="'+fallback+'" data-fallback2="'+fallback2+'" data-fallback3="'+fallback3+'" data-fallback-class="'+fallbackClass+'" alt="'+safeText(item.name)+'">':'<div class="inventory-item-art-fallback">✦</div>';
    const cat=itemCategory(item);const rarity=itemRarity(item),difficulty=itemDifficulty(item);const showQuantity=cat==="Materiais"||cat==="Frutas";const chips=(rarity?'<span class="rarity-pill rarity-'+rarity.toLowerCase()+'">'+rarity+'</span>':'')+(item.ownershipPending?'<span class="inventory-chip ownership-pending-chip">Posse pendente</span>':'')+(difficulty?'<span class="difficulty-pill difficulty-'+difficulty.tier+'">'+difficulty.label+'</span>':'')+(showQuantity&&Number.isFinite(qty)&&qty>0?'<span class="inventory-chip">×'+qty.toLocaleString('pt-BR')+'</span>':'')+(mastery!==null&&Number.isFinite(mastery)?'<span class="inventory-chip mastery">Maestria '+mastery.toLocaleString('pt-BR')+'</span>':'')+(item.equipped?'<span class="inventory-chip equipped">Equipado</span>':'')+(String(item.type||'').toLowerCase()==='race'&&item.evolution!==undefined?'<span class="inventory-chip">V'+safeText(item.evolution)+'</span>':'');
-   const normFruit=normalizeFruitRecord(item.name);const detailText=inventoryDetails(item);return '<article class="inventory-item'+(cat===activeCategory?'':' hidden')+(item.name==='Skull Guitar'||item.name==='Soul Guitar'?' skull-guitar-card':'')+'" data-inventory-category="'+safeText(cat)+'">'+img+'<div class="inventory-item-name">'+safeText(item.name)+(item.variants&&item.variants.length?' <small class="fruit-variant-label">'+safeText(item.variants.join(' + '))+'</small>':'')+'</div><div class="inventory-item-meta">'+chips+'</div>'+(detailText?'<details><summary>Detalhes</summary><p>'+safeText(detailText)+'</p></details>':'')+'</article>';
+   const normFruit=normalizeFruitRecord(item.name);const detailText=inventoryDetails(item);return '<article class="inventory-item'+(cat===activeCategory?'':' hidden')++'" data-inventory-category="'+safeText(cat)+'">'+img+'<div class="inventory-item-name">'+safeText(item.name)+(item.variants&&item.variants.length?' <small class="fruit-variant-label">'+safeText(item.variants.join(' + '))+'</small>':'')+'</div><div class="inventory-item-meta">'+chips+'</div>'+(detailText?'<details><summary>Detalhes</summary><p>'+safeText(detailText)+'</p></details>':'')+'</article>';
   }).join('');
   const filters=categoryCounts;
   const filterHtml=filters.map(name=>{const ownedCount=inventoryRows.filter(item=>itemCategory(item)===name).length;return '<button class="inventory-filter '+(name===activeCategory?'active':'')+'" data-inventory-filter="'+safeText(name)+'">'+(categoryEmojis[name]||'✦')+' '+safeText(name)+'<span class="inventory-filter-count">'+ownedCount+'</span></button>'}).join('');
