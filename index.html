@@ -280,7 +280,7 @@ function renderFruits(){
  const rows=[...fruitCatalog].sort((a,b)=>b[2]-a[2]||a[0].localeCompare(b[0])).filter(([name])=>name.toLowerCase().includes(q));
  document.getElementById('fruitGrid').innerHTML=rows.map(([name])=>{
   const primary=imgUrl(name),fallback=bffrFruitImage(name),fallback2=bffrCardImage(name);
-  const image='<img class="fruit-art" loading="lazy" src="'+primary+'" data-fallback="'+fallback+'" data-fallback2="'+fallback2+'" alt="'+safeText(name)+'" onerror="if(this.dataset.fallback){this.src=this.dataset.fallback;this.dataset.fallback=\\'\\'}else if(this.dataset.fallback2){this.src=this.dataset.fallback2;this.dataset.fallback2=\\'\\'}else{this.outerHTML=\\'<div class=&quot;fruit-art-fallback&quot;>✦</div>\\'}">';
+  const image='<img class="fruit-art" loading="lazy" src="'+primary+'" data-fallback="'+fallback+'" data-fallback2="'+fallback2+'" alt="'+safeText(name)+'" onerror="if(this.dataset.fallback){this.src=this.dataset.fallback;this.dataset.fallback=\'\'}else if(this.dataset.fallback2){this.src=this.dataset.fallback2;this.dataset.fallback2=\'\'}else{this.outerHTML=\'<div class=&quot;fruit-art-fallback&quot;>✦</div>\'}">';
   return '<article class="fruit-card">'+image+'<div class="fruit-name">'+safeText(name)+'</div></article>';
  }).join('');
 }
@@ -323,7 +323,8 @@ function inventoryImage(item){
 }
 function inventoryImageFallback(item){
  const name=String(item.name||'');
- if(item.type==='PhysicalMoveset'||(item.type==='Moveset'&&fruitCatalog.some(([fruitName])=>fruitMatches(name,fruitName))))return bffrCardImage(canonicalFruitName(name));
+ if(item.type==='Material')return bffrCardImage(name);
+ if(item.type==='PhysicalMoveset'||(item.type==='Moveset'&&fruitCatalog.some(([fruitName])=>fruitMatches(name,fruitName))))return bffrFruitImage(canonicalFruitName(name));
  return 'https://blox-fruits.fandom.com/wiki/Special:FilePath/'+encodeURIComponent(name.replaceAll(' ','_'))+'?width=240';
 }
 function inventoryDetails(item){
@@ -358,7 +359,7 @@ function renderAccountDirectory(){
   const activeCategory=categoryCounts.includes('Frutas')?'Frutas':categoryCounts[0];
   const cards=inventoryRows.map((item,index)=>{
    const src=inventoryImage(item),qty=Number(item.quantity??1),mastery=item.mastery===undefined||item.mastery===null?null:Number(item.mastery);
-   const fallback=inventoryImageFallback(item),fallback2='https://blox-fruits.fandom.com/wiki/Special:FilePath/'+encodeURIComponent(String(item.name||'').replaceAll(' ','_'))+'?width=240';const img=src?'<img class="inventory-item-art" loading="lazy" src="'+src+'" data-fallback="'+fallback+'" data-fallback2="'+fallback2+'" alt="'+safeText(item.name)+'" onerror="if(this.dataset.fallback){this.src=this.dataset.fallback;this.dataset.fallback=\\'\\'}else if(this.dataset.fallback2){this.src=this.dataset.fallback2;this.dataset.fallback2=\\'\\'}else{this.outerHTML=\\'<div class=&quot;inventory-item-art-fallback&quot;>✦</div>\\'}">':'<div class="inventory-item-art-fallback">✦</div>';
+   const fallback=inventoryImageFallback(item),isMaterial=item.type==='Material',isFruit=item.type==='PhysicalMoveset'||(item.type==='Moveset'&&fruitCatalog.some(([fruitName])=>fruitMatches(item.name,fruitName))),fallback2=isMaterial?'https://blox-fruits.fandom.com/wiki/Special:FilePath/'+encodeURIComponent(String(item.name||'').replaceAll(' ','_'))+'?width=240':(isFruit?bffrCardImage(canonicalFruitName(item.name)):'');const img=src?'<img class="inventory-item-art" loading="lazy" src="'+src+'" data-fallback="'+fallback+'" data-fallback2="'+fallback2+'" alt="'+safeText(item.name)+'" onerror="if(this.dataset.fallback){this.src=this.dataset.fallback;this.dataset.fallback=\'\'}else if(this.dataset.fallback2){this.src=this.dataset.fallback2;this.dataset.fallback2=\'\'}else{this.outerHTML=\'<div class=&quot;inventory-item-art-fallback&quot;>✦</div>\'}">':'<div class="inventory-item-art-fallback">✦</div>';
    const chips='<span class="inventory-chip">'+safeText(itemCategory(item))+'</span>'+((qty>1||item.type==='Material')?'<span class="inventory-chip">×'+qty.toLocaleString('pt-BR')+'</span>':'')+(mastery!==null&&Number.isFinite(mastery)?'<span class="inventory-chip mastery">Maestria '+mastery.toLocaleString('pt-BR')+'</span>':'')+(item.equipped?'<span class="inventory-chip equipped">Equipado</span>':'');
    return '<article class="inventory-item'+(itemCategory(item)===activeCategory?'':' hidden')+'" data-inventory-category="'+safeText(itemCategory(item))+'">'+img+'<div class="inventory-item-name">'+safeText(item.name)+'</div><div class="inventory-item-meta">'+chips+'</div><details><summary>Detalhes</summary><p>'+safeText(inventoryDetails(item))+'<br>ID: '+safeText(item.id||'—')+' · Tipo: '+safeText(item.type||'—')+'</p></details></article>';
   }).join('');
