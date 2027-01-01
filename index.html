@@ -692,9 +692,22 @@ function renderAccountDirectory(){
  }));
  document.querySelectorAll('[data-remove]').forEach(b=>b.addEventListener('click',()=>{const id=b.dataset.remove;const a=accounts.find(x=>x.account_id===id);if(!a||status(a)!=='Offline')return;if(!confirm('Ocultar '+a.name+' desta lista neste navegador? O registro do banco continuará salvo.'))return;const ids=new Set(JSON.parse(localStorage.getItem('bfa_hidden_accounts')||'[]'));ids.add(id);localStorage.setItem('bfa_hidden_accounts',JSON.stringify([...ids]));renderAccountDirectory()}));
 }
-document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));['overview','fruits','accounts','explore','scanner'].forEach(id=>document.getElementById(id).classList.toggle('hidden',id!==b.dataset.tab));document.getElementById('heading').textContent=b.textContent.trim();if(b.dataset.tab!=='accounts')document.getElementById('results').classList.add('hidden');if(b.dataset.tab==='explore')renderAccountDirectory()}));
+let exploreRenderQueued=false;
+function queueExploreRender(){
+ if(exploreRenderQueued)return;
+ exploreRenderQueued=true;
+ requestAnimationFrame(()=>{exploreRenderQueued=false;if(!document.getElementById('explore').classList.contains('hidden'))renderAccountDirectory()});
+}
+document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{
+ const tab=b.dataset.tab;
+ document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));
+ ['overview','fruits','accounts','explore','scanner'].forEach(id=>document.getElementById(id).classList.toggle('hidden',id!==tab));
+ document.getElementById('heading').textContent=b.textContent.trim();
+ if(tab!=='accounts')document.getElementById('results').classList.add('hidden');
+ if(tab==='explore')queueExploreRender();
+}));
 ['categorySearch','categorySort'].forEach(id=>document.getElementById(id).addEventListener(id==='categorySearch'?'input':'change',renderCategories));
-document.getElementById('fruitSearch').addEventListener('input',renderFruits);document.getElementById('accountSearch').addEventListener('input',renderAccountDirectory);document.getElementById('accountStatus').addEventListener('change',renderAccountDirectory);document.getElementById('accountSearch').addEventListener('input',renderAccountDirectory);document.getElementById('accountStatus').addEventListener('change',renderAccountDirectory);
-renderCategories();renderFruits();renderAccountDirectory();loadAccounts();setInterval(loadAccounts,30000);
+document.getElementById('fruitSearch').addEventListener('input',renderFruits);document.getElementById('accountSearch').addEventListener('input',renderAccountDirectory);document.getElementById('accountStatus').addEventListener('change',renderAccountDirectory);
+renderCategories();renderFruits();loadAccounts();setInterval(loadAccounts,30000);
 </script>
 </body></html>
