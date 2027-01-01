@@ -441,10 +441,20 @@ function hasItem(a,needle){
  const wanted=String(needle||'').trim().toLowerCase();
  return (a.inventory||[]).some(x=>x.owned!==false&&invName(x).toLowerCase().includes(wanted)&&Number(x.quantity??1)>0);
 }
-function ownedItems(a){
+const accountMatchCache=new WeakMap();
+function accountMatchState(a){
+ let state=accountMatchCache.get(a);
+ if(state)return state;
+ const names=(Array.isArray(a.inventory)?a.inventory:[])
+  .filter(x=>x.owned!==false&&Number(x.quantity??1)>0)
+  .map(x=>invName(x).toLowerCase());
  const checks=[["Godhuman","godhuman"],["Shark Anchor","shark anchor"],["Skull Guitar","skull guitar"],["Cursed Dual Katana (CDK)","cursed dual katana"],["Sanguine Art","sanguine art"]];
- return checks.filter(([label,key])=>hasItem(a,key)).map(x=>x[0]);
+ const owned=checks.filter(([,key])=>names.some(name=>name.includes(key))).map(([label])=>label);
+ state={owned,race:null};
+ accountMatchCache.set(a,state);
+ return state;
 }
+function ownedItems(a){return accountMatchState(a).owned}
 function categoryRequirementLabels(category){
  const labels=[...category.items];
  if(category.requiresV4Full)labels.push("V4 Full");
@@ -452,12 +462,12 @@ function categoryRequirementLabels(category){
  return labels;
 }
 function matches(a,c){
- const owned=ownedItems(a),required=c.items.filter(x=>x!=="Level 2800");
+ const state=accountMatchState(a),owned=state.owned,required=c.items.filter(x=>x!=="Level 2800");
  if(Number(a.level)<2800||required.length!==owned.length||!required.every(x=>owned.includes(x)))return false;
  if(c.requiresV4||c.requiresV4Full){
-  const race=raceCheck(a);
-  if(!race.v4)return false;
-  if(c.requiresV4Full&&!race.full)return false;
+  if(!state.race)state.race=raceCheck(a);
+  if(!state.race.v4)return false;
+  if(c.requiresV4Full&&!state.race.full)return false;
  }
  return true;
 }
@@ -481,7 +491,10 @@ function showAccounts(n){
  el.scrollIntoView({behavior:'smooth',block:'nearest'});
 }
 function status(a){return Date.now()-new Date(a.last_seen).getTime()<25000?'Online':'Offline'}
+const fruitInventoryCache=new WeakMap();
 function fruitInventoryForAccount(account){
+ const cached=fruitInventoryCache.get(account);
+ if(cached)return cached;
  const map=new Map();
  const add=value=>{
   const f=normalizeFruitRecord(value);if(!f)return;
@@ -496,6 +509,7 @@ function fruitInventoryForAccount(account){
   add(invName(item));
  }
  add(account.fruit);
+ fruitInventoryCache.set(account,map);
  return map;
 }
 function fruitDisplayImage(name){const src=imgUrl(name),fallback=bffrFruitImage(name),fallback2=bffrCardImage(name),fallback3='https://blox-fruits.fandom.com/wiki/Special:FilePath/'+encodeURIComponent(name.replaceAll(' ','_')+'_Fruit')+'?width=320';return '<img class="fruit-art" loading="lazy" src="'+src+'" data-fallback="'+fallback+'" data-fallback2="'+fallback2+'" data-fallback3="'+fallback3+'" alt="'+safeText(name)+'">'}
@@ -528,7 +542,7 @@ function renderOverview(){
  document.querySelector('.side-bottom strong').textContent=online?'Scanner conectado':'Scanner sem sinal';
  document.querySelector('.top-status').innerHTML='<span class="status-dot"></span> '+(online?'Scanner conectado':'Aguardando scanner');
 }
-async function loadAccounts(){try{const r=await fetch(SUPABASE_URL+'/rest/v1/bfa_accounts?select=*&order=updated_at.desc',{headers:{apikey:SUPABASE_KEY,Authorization:'Bearer '+SUPABASE_KEY}});if(!r.ok)throw new Error('API '+r.status);const rows=await r.json();accounts=rows.map(x=>({account_id:x.account_id,name:x.name,level:x.level||0,sea:x.sea,beli:x.beli,fragments:x.fragments,race:x.race,fruit:x.fruit,payload:x.payload||{},beli:x.beli,fragments:x.fragments,last_seen:x.last_seen,inventory:Array.isArray(x.inventory)?x.inventory:[],materials:x.materials||[],status:status(x)}));const active=document.querySelector('[data-tab].active')?.dataset.tab;if(active==='overview')renderOverview();else if(active==='accounts')renderCategories();else if(active==='fruits')renderFruits();else if(active==='explore')queueExploreRender()}catch(e){console.warn('Blox Analyzer API:',e)}}
+async function loadAccounts(){try{const r=await fetch(SUPABASE_URL+'/rest/v1/bfa_accounts?select=*&order=updated_at.desc',{headers:{apikey:SUPABASE_KEY,Authorization:'Bearer '+SUPABASE_KEY}});if(!r.ok)throw new Error('API '+r.status);const rows=await r.json();accounts=rows.map(x=>({account_id:x.account_id,name:x.name,level:x.level||0,sea:x.sea,beli:x.beli,fragments:x.fragments,race:x.race,fruit:x.fruit,payload:x.payload||{},beli:x.beli,fragments:x.fragments,last_seen:x.last_seen,inventory:Array.isArray(x.inventory)?x.inventory:[],materials:x.materials||[],status:status(x)}));const active=document.querySelector('[data-tab].active')?.dataset.tab;if(active)queueTabRender(active)}catch(e){console.warn('Blox Analyzer API:',e)}}
 
 function safeText(v){return String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;")}
 function raceCheck(a){
@@ -692,11 +706,16 @@ function renderAccountDirectory(){
  }));
  document.querySelectorAll('[data-remove]').forEach(b=>b.addEventListener('click',()=>{const id=b.dataset.remove;const a=accounts.find(x=>x.account_id===id);if(!a||status(a)!=='Offline')return;if(!confirm('Ocultar '+a.name+' desta lista neste navegador? O registro do banco continuará salvo.'))return;const ids=new Set(JSON.parse(localStorage.getItem('bfa_hidden_accounts')||'[]'));ids.add(id);localStorage.setItem('bfa_hidden_accounts',JSON.stringify([...ids]));renderAccountDirectory()}));
 }
-let exploreRenderQueued=false;
-function queueExploreRender(){
- if(exploreRenderQueued)return;
- exploreRenderQueued=true;
- requestAnimationFrame(()=>{exploreRenderQueued=false;if(!document.getElementById('explore').classList.contains('hidden'))renderAccountDirectory()});
+let tabRenderToken=0;
+function queueTabRender(tab){
+ const token=++tabRenderToken;
+ requestAnimationFrame(()=>setTimeout(()=>{
+  if(token!==tabRenderToken||document.querySelector('[data-tab].active')?.dataset.tab!==tab)return;
+  if(tab==='overview')renderOverview();
+  else if(tab==='accounts')renderCategories();
+  else if(tab==='fruits')renderFruits();
+  else if(tab==='explore')renderAccountDirectory();
+ },0));
 }
 document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{
  const tab=b.dataset.tab;
@@ -704,7 +723,7 @@ document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()
  ['overview','fruits','accounts','explore','scanner'].forEach(id=>document.getElementById(id).classList.toggle('hidden',id!==tab));
  document.getElementById('heading').textContent=b.textContent.trim();
  if(tab!=='accounts')document.getElementById('results').classList.add('hidden');
- if(tab==='explore')queueExploreRender();else if(tab==='accounts')renderCategories();else if(tab==='fruits')renderFruits();else if(tab==='overview')renderOverview();
+ queueTabRender(tab);
 }));
 ['categorySearch','categorySort'].forEach(id=>document.getElementById(id).addEventListener(id==='categorySearch'?'input':'change',renderCategories));
 document.getElementById('fruitSearch').addEventListener('input',renderFruits);document.getElementById('accountSearch').addEventListener('input',renderAccountDirectory);document.getElementById('accountStatus').addEventListener('change',renderAccountDirectory);
