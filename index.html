@@ -299,7 +299,7 @@ html,body{max-width:100%;overflow-x:hidden!important}
 <body>
 <div class="app">
 <aside class="sidebar">
- <div class="brand"><div class="brand-mark" aria-label="Logo Blox Fruits Analyzer"><svg viewBox="0 0 64 64" role="img" aria-hidden="true"><defs><linearGradient id="bfa-fruit" x1="12" y1="16" x2="53" y2="55" gradientUnits="userSpaceOnUse"><stop stop-color="#b7d8ff"/><stop offset=".48" stop-color="#5798df"/><stop offset="1" stop-color="#24558e"/></linearGradient><linearGradient id="bfa-leaf" x1="31" y1="6" x2="49" y2="20" gradientUnits="userSpaceOnUse"><stop stop-color="#c2e5bd"/><stop offset="1" stop-color="#4d9676"/></linearGradient></defs><path d="M32 3.8 55.8 17.5v29L32 60.2 8.2 46.5v-29L32 3.8Z" fill="#101a2a" stroke="#8db8ec" stroke-width="2.2"/><path d="M31.8 19.3c-6.1-3.4-12.8-1.1-15.1 4.6-3.2 7.8 2.3 18.4 10.4 24.2l4.9 3.5 4.9-3.5c8.1-5.8 13.6-16.4 10.4-24.2-2.3-5.7-9-8-15.1-4.6l-.2.2-.2-.2Z" fill="url(#bfa-fruit)" stroke="#d5e9ff" stroke-width="1.4"/><path d="M32.1 18.5c1.1-7.1 7.4-11.2 14.8-10.1-1.1 7.3-6.7 11.9-14.8 10.1Z" fill="url(#bfa-leaf)" stroke="#d3ebd0" stroke-width="1.2" stroke-linejoin="round"/><path d="M31.7 21.3c-2.8 6.4-3.2 13.7.1 21.7" fill="none" stroke="#d9ebff" stroke-width="1.4" stroke-linecap="round" opacity=".72"/><path d="M14.8 31.9h3.1m28.2 0h3.1" stroke="#8db8ec" stroke-width="1.4" stroke-linecap="round" opacity=".72"/></svg></div><div class="brand-name">BLOX <span>ANALYZER</span></div></div>
+ <div class="brand"><div class="brand-mark" aria-label="Logo Blox Fruits Analyzer"><svg viewBox="0 0 64 64" role="img" aria-hidden="true"><path d="M32 3.8 55.8 17.5v29L32 60.2 8.2 46.5v-29L32 3.8Z" fill="#101a2a" stroke="#8db8ec" stroke-width="2.2"/><path d="M20 16.5h11.2c7.5 0 11.4 3.1 11.4 8.1 0 3.3-1.7 5.7-4.8 6.9 3.8 1.1 5.8 3.7 5.8 7.5 0 5.8-4.7 8.7-12.5 8.7H20V16.5Zm7.9 6.4v6.3h3.1c2.2 0 3.3-1 3.3-3.2 0-2-1.1-3.1-3.3-3.1h-3.1Zm0 12.5v6.6h3.9c2.5 0 3.8-1.1 3.8-3.3 0-2.2-1.3-3.3-3.8-3.3h-3.9Z" fill="#8fc0ff" stroke="#d5e9ff" stroke-width=".55" stroke-linejoin="round"/></svg></div><div class="brand-name">BLOX <span>ANALYZER</span></div></div>
  <div class="nav-label">Workspace</div>
  <nav class="nav">
   <button class="active" data-tab="overview"><span class="nav-icon">🏠</span>Visão geral</button>
@@ -374,7 +374,7 @@ html,body{max-width:100%;overflow-x:hidden!important}
 const SUPABASE_URL="https://oyrjnlvsrqwdubxahqni.supabase.co";
 const SUPABASE_KEY="sb_publishable_msSq2pBwYHfo-P-yjWe8oQ_udy_8-4u";
 const categories=[
- {n:1,items:["Level 2800","Godhuman"]},{n:2,items:["Level 2800","Godhuman"]},
+ {n:1,items:["Level 2800","Godhuman"]},{n:2,items:["Level 2800","Godhuman"],requiresV4Full:true},
  {n:3,items:["Level 2800","Godhuman","Shark Anchor"]},{n:4,items:["Level 2800","Godhuman","Skull Guitar"]},
  {n:5,items:["Level 2800","Godhuman","Cursed Dual Katana (CDK)"]},
  {n:6,items:["Level 2800","Godhuman","Cursed Dual Katana (CDK)","Shark Anchor"]},
@@ -384,8 +384,8 @@ const categories=[
  {n:10,items:["Level 2800","Godhuman","Sanguine Art","Cursed Dual Katana (CDK)"]},
  {n:11,items:["Level 2800","Godhuman","Sanguine Art","Cursed Dual Katana (CDK)","Skull Guitar"]},
  {n:12,items:["Level 2800","Godhuman","Sanguine Art","Cursed Dual Katana (CDK)","Skull Guitar","Shark Anchor"]},
- {n:13,items:["Level 2800","Godhuman","Sanguine Art","Cursed Dual Katana (CDK)","Skull Guitar","Shark Anchor"]},
- {n:14,items:["Level 2800","Godhuman","Sanguine Art","Cursed Dual Katana (CDK)","Skull Guitar","Shark Anchor"]}
+ {n:13,items:["Level 2800","Godhuman","Sanguine Art","Cursed Dual Katana (CDK)","Skull Guitar","Shark Anchor"],requiresV4:true},
+ {n:14,items:["Level 2800","Godhuman","Sanguine Art","Cursed Dual Katana (CDK)","Skull Guitar","Shark Anchor"],requiresV4Full:true}
 ];
 let accounts=[];
 const fruitCatalog=[
@@ -436,14 +436,67 @@ function normalizeFruitRecord(value){let raw=cleanFruitName(value);const words=r
 function canonicalFruitName(s){return normalizeFruitRecord(s)?.name||String(s||"").trim()}
 function fruitMatches(itemName,fruitName){const a=normalizeFruitRecord(itemName),b=normalizeFruitRecord(fruitName);return !!a&&!!b&&a.name===b.name}
 function displayFruitName(s){return normalizeFruitRecord(s)?.name||"—"}
-function hasItem(a,needle){return (a.inventory||[]).some(x=>invName(x).includes(needle.toLowerCase())&&Number(x.quantity??1)>0)}
-function ownedItems(a){const checks=[["Godhuman","godhuman"],["Shark Anchor","shark anchor"],["Skull Guitar","skull guitar"],["Cursed Dual Katana (CDK)","cursed dual katana"],["Sanguine Art","sanguine art"]];return checks.filter(([label,key])=>hasItem(a,key)).map(x=>x[0])}
-function matches(a,c){const owned=ownedItems(a);const required=c.items.filter(x=>x!=="Level 2800");return Number(a.level)>=2800&&required.length===owned.length&&required.every(x=>owned.includes(x))}
+function hasItem(a,needle){
+ const wanted=String(needle||'').trim().toLowerCase();
+ return (a.inventory||[]).some(x=>x.owned!==false&&invName(x).toLowerCase().includes(wanted)&&Number(x.quantity??1)>0);
+}
+function ownedItems(a){
+ const checks=[["Godhuman","godhuman"],["Shark Anchor","shark anchor"],["Skull Guitar","skull guitar"],["Cursed Dual Katana (CDK)","cursed dual katana"],["Sanguine Art","sanguine art"]];
+ return checks.filter(([label,key])=>hasItem(a,key)).map(x=>x[0]);
+}
+function categoryRequirementLabels(category){
+ const labels=[...category.items];
+ if(category.requiresV4Full)labels.push("V4 Full");
+ else if(category.requiresV4)labels.push("V4");
+ return labels;
+}
+function matches(a,c){
+ const owned=ownedItems(a),required=c.items.filter(x=>x!=="Level 2800");
+ if(Number(a.level)<2800||required.length!==owned.length||!required.every(x=>owned.includes(x)))return false;
+ if(c.requiresV4||c.requiresV4Full){
+  const race=raceCheck(a);
+  if(!race.v4)return false;
+  if(c.requiresV4Full&&!race.full)return false;
+ }
+ return true;
+}
 const counts=()=>categories.map(c=>({n:c.n,count:accounts.filter(a=>matches(a,c)).length}));
-function renderCategories(){const q=(document.getElementById('categorySearch').value||'').toLowerCase();let list=categories.filter(c=>('conta '+c.n+' '+c.items.join(' ')).toLowerCase().includes(q));const sort=document.getElementById('categorySort').value;if(sort==='desc')list.reverse();if(sort==='available')list.sort((a,b)=>counts().find(x=>x.n===b.n).count-counts().find(x=>x.n===a.n).count);document.getElementById('categoryGrid').innerHTML=list.map(c=>{const found=accounts.filter(a=>matches(a,c));return '<article class="category"><div class="cat-top"><div class="cat-title">Conta '+c.n+'</div><span class="cat-number">CATEGORIA '+String(c.n).padStart(2,'0')+'</span></div><div class="requirements">'+c.items.map(i=>'<span class="req">'+i+'</span>').join('')+'</div><div class="cat-bottom"><div class="available"><strong>'+found.length+'</strong><span>contas disponíveis</span></div><button class="view-btn" onclick="showAccounts('+c.n+')">Ver contas ↗</button></div></article>'}).join('')||'<div class="panel empty">Nenhuma categoria encontrada.</div>';document.getElementById('availableTotal').textContent=counts().reduce((s,x)=>s+x.count,0)}
-function showAccounts(n){const c=categories.find(x=>x.n===n);const found=accounts.filter(a=>matches(a,c));const el=document.getElementById('results');el.classList.remove('hidden');el.innerHTML='<div class="section-head"><div><h3>Conta '+n+' · disponíveis</h3><p>'+c.items.join(' + ')+'</p></div><span class="section-count">'+found.length+' encontradas</span></div><div class="panel">'+(found.length?'<div class="table-wrap"><table class="table"><thead><tr><th>Conta</th><th>Level</th><th>Status</th><th>Sea</th></tr></thead><tbody>'+found.map(a=>'<tr><td>'+a.name+'</td><td>'+a.level+'</td><td>'+status(a)+'</td><td>'+ (a.sea||'—')+'</td></tr>').join('')+'</tbody></table></div>':'<div class="empty"><strong>Nenhuma conta disponível</strong>Quando o scanner enviar os dados, as correspondências aparecerão aqui.</div>')+'</div>';el.scrollIntoView({behavior:'smooth',block:'nearest'})}
+function renderCategories(){
+ const q=(document.getElementById('categorySearch').value||'').toLowerCase();
+ let list=categories.filter(c=>('conta '+c.n+' '+categoryRequirementLabels(c).join(' ')).toLowerCase().includes(q));
+ const sort=document.getElementById('categorySort').value;
+ if(sort==='desc')list.reverse();
+ if(sort==='available')list.sort((a,b)=>counts().find(x=>x.n===b.n).count-counts().find(x=>x.n===a.n).count);
+ document.getElementById('categoryGrid').innerHTML=list.map(c=>{
+  const found=accounts.filter(a=>matches(a,c));
+  return '<article class="category"><div class="cat-top"><div class="cat-title">Conta '+c.n+'</div><span class="cat-number">CATEGORIA '+String(c.n).padStart(2,'0')+'</span></div><div class="requirements">'+categoryRequirementLabels(c).map(i=>'<span class="req">'+safeText(i)+'</span>').join('')+'</div><div class="cat-bottom"><div class="available"><strong>'+found.length+'</strong><span>contas disponíveis</span></div><button class="view-btn" onclick="showAccounts('+c.n+')">Ver contas ↗</button></div></article>';
+ }).join('')||'<div class="panel empty">Nenhuma categoria encontrada.</div>';
+ document.getElementById('availableTotal').textContent=counts().reduce((s,x)=>s+x.count,0);
+}
+function showAccounts(n){
+ const c=categories.find(x=>x.n===n),found=accounts.filter(a=>matches(a,c)),el=document.getElementById('results');
+ el.classList.remove('hidden');
+ el.innerHTML='<div class="section-head"><div><h3>Conta '+n+' · disponíveis</h3><p>'+categoryRequirementLabels(c).join(' + ')+'</p></div><span class="section-count">'+found.length+' encontradas</span></div><div class="panel">'+(found.length?'<div class="table-wrap"><table class="table"><thead><tr><th>Conta</th><th>Level</th><th>Status</th><th>Sea</th></tr></thead><tbody>'+found.map(a=>'<tr><td>'+safeText(a.name)+'</td><td>'+Number(a.level).toLocaleString('pt-BR')+'</td><td>'+status(a)+'</td><td>'+safeText(a.sea||'—')+'</td></tr>').join('')+'</tbody></table></div>':'<div class="empty"><strong>Nenhuma conta disponível</strong>As contas que atenderem a estes requisitos aparecerão aqui.</div>')+'</div>';
+ el.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
 function status(a){return Date.now()-new Date(a.last_seen).getTime()<25000?'Online':'Offline'}
-function fruitInventoryForAccount(account){const map=new Map();const add=(value,qty=1)=>{const f=normalizeFruitRecord(value),amount=Number(qty);if(!f||!Number.isFinite(amount)||amount<=0)return;const old=map.get(f.name)||{name:f.name,quantity:0,variants:[]};old.quantity=Math.max(old.quantity,amount);if(f.variant&&!old.variants.includes(f.variant))old.variants.push(f.variant);map.set(f.name,old)};for(const item of (account.inventory||[])){const type=String(item.type||"").toLowerCase();if(item.owned===false||!["physicalmoveset","moveset","fruit"].includes(type))continue;add(invName(item),item.quantity??1)}add(account.fruit,1);return map}
+function fruitInventoryForAccount(account){
+ const map=new Map();
+ const add=value=>{
+  const f=normalizeFruitRecord(value);if(!f)return;
+  const old=map.get(f.name)||{name:f.name,quantity:1,variants:[]};
+  old.quantity=1;
+  if(f.variant&&!old.variants.includes(f.variant))old.variants.push(f.variant);
+  map.set(f.name,old);
+ };
+ for(const item of (account.inventory||[])){
+  const type=String(item.type||'').toLowerCase();
+  if(item.owned===false||!['physicalmoveset','moveset','fruit'].includes(type))continue;
+  add(invName(item));
+ }
+ add(account.fruit);
+ return map;
+}
 function fruitDisplayImage(name){const src=imgUrl(name),fallback=bffrFruitImage(name),fallback2=bffrCardImage(name),fallback3='https://blox-fruits.fandom.com/wiki/Special:FilePath/'+encodeURIComponent(name.replaceAll(' ','_')+'_Fruit')+'?width=320';return '<img class="fruit-art" loading="lazy" src="'+src+'" data-fallback="'+fallback+'" data-fallback2="'+fallback2+'" data-fallback3="'+fallback3+'" alt="'+safeText(name)+'">'}
 function renderFruits(){
  const q=(document.getElementById("fruitSearch").value||"").toLowerCase();
@@ -570,8 +623,26 @@ function holidayIconSvg(name){
  : '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><defs><radialGradient id="o" cx="37%" cy="25%" r="75%"><stop stop-color="#e9f6ff"/><stop offset=".28" stop-color="#80b9e8"/><stop offset=".72" stop-color="#24659e"/><stop offset="1" stop-color="#123552"/></radialGradient></defs><path d="M55 23V15h18v8" fill="none" stroke="#e3c77c" stroke-width="4" stroke-linecap="round"/><path d="M52 23h24v13H52z" fill="#d8b65e" stroke="#f9e6a8" stroke-width="2"/><circle cx="64" cy="72" r="39" fill="url(#o)" stroke="#d8e8f9" stroke-width="3"/><path d="M40 57c8-12 22-18 37-17M38 75c6 17 19 26 34 27" fill="none" stroke="#e9f6ff" stroke-width="3" stroke-linecap="round" opacity=".68"/><path d="M64 36v-8" stroke="#e9cf84" stroke-width="3" stroke-linecap="round"/></svg>';
  return 'data:image/svg+xml;charset=UTF-8,'+encodeURIComponent(svg);
 }
-function inventoryImage(item){const name=String(item.name||'').trim(),type=String(item.type||'').toLowerCase(),fruit=normalizeFruitRecord(name),category=itemCategory(item);const styleKey=Object.keys(styleImages).find(k=>k.toLowerCase()===name.toLowerCase());if(type==='material')return bffrCardImage(name);if(type==='race')return raceImages[name]||bffrCardImage(name);if(name==='Skull Guitar'||name==='Soul Guitar')return bffrCardImage('Skull Guitar');if(type==='accessory'||category==='Acessórios')return bffrCardImage(name);if(type==='physicalmoveset'||fruit)return fruitImages[fruit?.name||name]||bffrFruitImage(fruit?.name||name);if(category==='Espadas'||category==='Armas')return bffrCardImage(name);if(category==='Estilos de luta')return (styleKey&&styleImages[styleKey])||bffrCardImage(name);return bffrCardImage(name)}
-function inventoryImageFallback(item){const name=String(item.name||'').trim(),cat=itemCategory(item),type=String(item.type||'').toLowerCase();if(name==='Christmas Stocking')return 'https://bloxfruitsninja.com/_astro/holiday31-christmas-stockings.BZKuUbD0_2wEBr5.webp';if(name==='Christmas Ornament')return holidayIconSvg(name);if(cat==='Espadas'||cat==='Armas'||cat==='Acessórios'||cat==='Estilos de luta'||type==='material')return itemLegacyImage(item)||bffrCardImage(name);return itemLegacyImage(item)||bffrCardImage(name)}
+function inventoryImage(item){
+ const name=String(item.name||'').trim(),type=String(item.type||'').toLowerCase(),fruit=normalizeFruitRecord(name),category=itemCategory(item);
+ const styleKey=Object.keys(styleImages).find(k=>k.toLowerCase()===name.toLowerCase());
+ if(type==='material')return materialImgUrl(name)||bffrCardImage(name);
+ if(type==='race')return raceImages[name]||bffrCardImage(name);
+ if(name==='Skull Guitar'||name==='Soul Guitar')return bffrCardImage('Skull Guitar');
+ if(type==='accessory'||category==='Acessórios')return accessoryImages[name]||bffrCardImage(name);
+ if(type==='physicalmoveset'||fruit)return fruitImages[fruit?.name||name]||bffrFruitImage(fruit?.name||name);
+ if(category==='Espadas'||category==='Armas')return weaponIcons[name]||bffrCardImage(name);
+ if(category==='Estilos de luta')return (styleKey&&styleImages[styleKey])||bffrCardImage(name);
+ return bffrCardImage(name);
+}
+function inventoryImageFallback(item){
+ const name=String(item.name||'').trim(),cat=itemCategory(item),type=String(item.type||'').toLowerCase();
+ if(name==='Christmas Stocking')return 'https://bffr.fr/wiki/assets/img/christmas-stocking/card-400.webp';
+ if(name==='Christmas Ornament')return 'https://bffr.fr/wiki/assets/img/christmas-ornament/icon-60.webp';
+ if(cat==='Acessórios')return accessoryImages[name]||bffrCardImage(name);
+ if(cat==='Espadas'||cat==='Armas'||cat==='Estilos de luta'||type==='material')return itemLegacyImage(item)||bffrCardImage(name);
+ return itemLegacyImage(item)||bffrCardImage(name);
+}
 function inventoryDetails(item){
  const parts=[];
  if(itemCategory(item)!=='Acessórios')return '';
@@ -595,7 +666,7 @@ function renderAccountDirectory(){
  const rows=visible.filter(a=>(filter==='all'||status(a).toLowerCase()===filter)&&(a.name+' '+a.account_id).toLowerCase().includes(q));
  document.getElementById('accountDirectory').innerHTML=rows.map(a=>{
   const r=raceCheck(a);
-  const aggregate=(items)=>{const map=new Map();for(const raw of (Array.isArray(items)?items:[])){const x={...raw};const rawName=String(x.name||x.Name||x.displayName||x.itemName||'Item').trim();const normalized=normalizeFruitRecord(rawName);const rawType=String(x.type||'Other');if(["physicalmoveset","moveset"].includes(rawType.toLowerCase())&&!normalized&&fruitSkinNames.has(cleanFruitName(rawName)))continue;const name=normalized?normalized.name:rawName;const type=normalized?'PhysicalMoveset':rawType;const key=(normalized?'fruit':type)+'|'+name.toLowerCase().replace(/\s+/g,' ');const old=map.get(key);if(old){old.quantity=normalized?Math.max(old.quantity,Number(x.quantity??1)):old.quantity+Number(x.quantity??1);if(normalized&&normalized.variant&&!old.variants.includes(normalized.variant))old.variants.push(normalized.variant);if(Number(x.mastery||0)>Number(old.mastery||0))old.mastery=x.mastery;old.equipped=old.equipped||x.equipped}else map.set(key,{...x,name,type,quantity:Number(x.quantity??1),variants:normalized&&normalized.variant?[normalized.variant]:[]})}return [...map.values()].sort(compareInventoryItems)};
+  const aggregate=(items)=>{const map=new Map();for(const raw of (Array.isArray(items)?items:[])){const x={...raw};const rawName=String(x.name||x.Name||x.displayName||x.itemName||'Item').trim();const normalized=normalizeFruitRecord(rawName);const rawType=String(x.type||'Other');if(["physicalmoveset","moveset"].includes(rawType.toLowerCase())&&!normalized&&fruitSkinNames.has(cleanFruitName(rawName)))continue;const name=normalized?normalized.name:rawName;const type=normalized?'PhysicalMoveset':rawType;const key=(normalized?'fruit':type)+'|'+name.toLowerCase().replace(/\s+/g,' ');const old=map.get(key);if(old){old.quantity=normalized?1:old.quantity+Number(x.quantity??1);if(normalized&&normalized.variant&&!old.variants.includes(normalized.variant))old.variants.push(normalized.variant);if(Number(x.mastery||0)>Number(old.mastery||0))old.mastery=x.mastery;old.equipped=old.equipped||x.equipped}else map.set(key,{...x,name,type,quantity:normalized?1:Number(x.quantity??1),variants:normalized&&normalized.variant?[normalized.variant]:[]})}return [...map.values()].sort(compareInventoryItems)};
   const rawInventory=(a.inventory||[]).filter(x=>String(x.type||'').toLowerCase()!=='material'&&x.owned!==false&&Number(x.quantity??1)>0&&itemCategory(x)!==null);
   const materialSource=(Array.isArray(a.materials)&&a.materials.length?a.materials:(a.inventory||[]).filter(x=>String(x.type||'').toLowerCase()==='material')).filter(x=>x.owned!==false&&Number(x.quantity??1)>0&&invName(x)).map(x=>({...x,name:invName(x),quantity:Number(x.quantity??1),type:'Material'}));
   const inventoryRows=aggregate([...rawInventory,...materialSource]).filter(x=>itemCategory(x)!==null);
@@ -603,9 +674,9 @@ function renderAccountDirectory(){
   const categoryCounts=categoryOrder.filter(name=>inventoryRows.some(item=>itemCategory(item)===name));
   const hasChristmasMaterials=inventoryRows.some(item=>['Christmas Stocking','Christmas Ornament'].includes(String(item.name||'').trim()));const activeCategory=hasChristmasMaterials&&categoryCounts.includes('Materiais')?'Materiais':categoryCounts.includes('Frutas')?'Frutas':categoryCounts[0];
   const cards=inventoryRows.map((item,index)=>{
-   const src=inventoryImage(item),qty=Number(item.quantity??1),mastery=item.mastery===undefined||item.mastery===null?null:Number(item.mastery);
+   const src=inventoryImage(item),qty=itemCategory(item)==='Frutas'?1:Number(item.quantity??1),mastery=item.mastery===undefined||item.mastery===null?null:Number(item.mastery);
    const fallback=inventoryImageFallback(item),fallback2='https://blox-fruits.fandom.com/wiki/Special:FilePath/'+encodeURIComponent(String(item.name||'').replaceAll(' ','_'))+'?width=320';const imgClass='inventory-item-art'+(item.name==='Skull Guitar'||item.name==='Soul Guitar'?' skull-guitar-art':'');const fallback3=['Christmas Stocking','Christmas Ornament'].includes(String(item.name||''))?holidayIconSvg(item.name):'';const img=src?'<img class="'+imgClass+'" loading="lazy" decoding="async" src="'+src+'" data-fallback="'+fallback+'" data-fallback2="'+fallback2+'" data-fallback3="'+fallback3+'" alt="'+safeText(item.name)+'">':'<div class="inventory-item-art-fallback">✦</div>';
-   const cat=itemCategory(item);const rarity=itemRarity(item),difficulty=itemDifficulty(item);const showQuantity=cat==="Materiais"||(cat==="Frutas"&&qty>1);const chips=(rarity?'<span class="rarity-pill rarity-'+rarity.toLowerCase()+'">'+rarity+'</span>':'')+(difficulty?'<span class="difficulty-pill difficulty-'+difficulty.tier+'">'+difficulty.label+'</span>':'')+(showQuantity&&Number.isFinite(qty)&&qty>0?'<span class="inventory-chip">×'+qty.toLocaleString('pt-BR')+'</span>':'')+(mastery!==null&&Number.isFinite(mastery)?'<span class="inventory-chip mastery">Maestria '+mastery.toLocaleString('pt-BR')+'</span>':'')+(item.equipped?'<span class="inventory-chip equipped">Equipado</span>':'')+(String(item.type||'').toLowerCase()==='race'&&item.evolution!==undefined?'<span class="inventory-chip">V'+safeText(item.evolution)+'</span>':'');
+   const cat=itemCategory(item);const rarity=itemRarity(item),difficulty=itemDifficulty(item);const showQuantity=cat==="Materiais"||cat==="Frutas";const chips=(rarity?'<span class="rarity-pill rarity-'+rarity.toLowerCase()+'">'+rarity+'</span>':'')+(difficulty?'<span class="difficulty-pill difficulty-'+difficulty.tier+'">'+difficulty.label+'</span>':'')+(showQuantity&&Number.isFinite(qty)&&qty>0?'<span class="inventory-chip">×'+qty.toLocaleString('pt-BR')+'</span>':'')+(mastery!==null&&Number.isFinite(mastery)?'<span class="inventory-chip mastery">Maestria '+mastery.toLocaleString('pt-BR')+'</span>':'')+(item.equipped?'<span class="inventory-chip equipped">Equipado</span>':'')+(String(item.type||'').toLowerCase()==='race'&&item.evolution!==undefined?'<span class="inventory-chip">V'+safeText(item.evolution)+'</span>':'');
    const normFruit=normalizeFruitRecord(item.name);const detailText=inventoryDetails(item);return '<article class="inventory-item'+(cat===activeCategory?'':' hidden')+(item.name==='Skull Guitar'||item.name==='Soul Guitar'?' skull-guitar-card':'')+'" data-inventory-category="'+safeText(cat)+'">'+img+'<div class="inventory-item-name">'+safeText(item.name)+(item.variants&&item.variants.length?' <small class="fruit-variant-label">'+safeText(item.variants.join(' + '))+'</small>':'')+'</div><div class="inventory-item-meta">'+chips+'</div>'+(detailText?'<details><summary>Detalhes</summary><p>'+safeText(detailText)+'</p></details>':'')+'</article>';
   }).join('');
   const filters=categoryCounts;
