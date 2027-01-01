@@ -634,41 +634,34 @@ function compareInventoryItems(a,b){
  return String(a.name||'').localeCompare(String(b.name||''));
 }
 function itemLegacyImage(item){const name=String(item.name||"");const type=String(item.type||"").toLowerCase();if(type==="material")return materialImgUrl(name);if(type==="race")return raceImages[name]||"";if(type==="physicalmoveset"||normalizeFruitRecord(name))return imgUrl(normalizeFruitRecord(name)?.name||name)||"";if(styleImages[name])return styleImages[name];if(weaponIcons[name])return weaponIcons[name];if(name==="Soul Guitar")return weaponIcons["Skull Guitar"];return ""}
-const verifiedSeasonalAssetImages={
- 'Candy':'https://bffr.fr/wiki/assets/img/candy/card-400.webp',
- 'Christmas Ornament':'https://bffr.fr/wiki/assets/img/christmas-ornament/card-400.webp',
- 'Christmas Stocking':'https://bffr.fr/wiki/assets/img/christmas-stocking/card-400.webp',
- 'Elf Hat':'https://bffr.fr/wiki/assets/img/elf-hat/card-400.webp',
- 'Frosty Helmet':'https://bffr.fr/wiki/assets/img/frosty-helmet/card-400.webp',
- 'Gingerbread Crown':'https://bffr.fr/wiki/assets/img/gingerbread-crown/card-400.webp',
- 'Holiday Cloak':'https://bffr.fr/wiki/assets/img/holiday-cloak/card-400.webp',
- 'Krampus Antlers Crown':'https://bffr.fr/wiki/assets/img/krampus-antlers-crown/card-400.webp',
- 'Peppermint Helmet':'https://bffr.fr/wiki/assets/img/peppermint-helmet/card-400.webp',
- 'Red Ribbon':'https://bffr.fr/wiki/assets/img/red-ribbon/card-400.webp',
- 'Santa Hat':'https://bffr.fr/wiki/assets/img/santa-hat/card-400.webp',
- 'Skull Guitar':'https://bffr.fr/wiki/assets/img/skull-guitar/card-400.webp',
- 'Soul Guitar':'https://bffr.fr/wiki/assets/img/skull-guitar/card-400.webp'
-};
+
+function imageFromMap(map,name){
+ const wanted=String(name||'').trim().toLowerCase();
+ const key=Object.keys(map||{}).find(k=>k.toLowerCase()===wanted);
+ return key?map[key]:'';
+}
 function inventoryImage(item){
  const name=String(item.name||'').trim(),type=String(item.type||'').toLowerCase(),fruit=normalizeFruitRecord(name),category=itemCategory(item);
  const styleKey=Object.keys(styleImages).find(k=>k.toLowerCase()===name.toLowerCase());
- if(verifiedSeasonalAssetImages[name])return verifiedSeasonalAssetImages[name];
- if(type==='material')return bffrCardImage(name);
- if(type==='race')return bffrCardImage(name);
- if(type==='accessory'||type==='wear'||category==='Acessórios')return bffrCardImage(name);
+ if(type==='material'||category==='Materiais')return materialImgUrl(name)||bffrCardImage(name);
+ if(type==='race'||category==='Raças')return imageFromMap(raceImages,name)||bffrCardImage(name);
+ if(type==='accessory'||type==='wear'||category==='Acessórios')return imageFromMap(accessoryImages,name)||bffrCardImage(name);
  if(type==='physicalmoveset'||fruit)return fruitImages[fruit?.name||name]||bffrFruitImage(fruit?.name||name);
- if(category==='Espadas'||category==='Armas')return bffrCardImage(name);
+ if(category==='Espadas'||category==='Armas'){
+  const weaponName=name.toLowerCase()==='soul guitar'?'Skull Guitar':name;
+  return imageFromMap(weaponIcons,weaponName)||bffrCardImage(weaponName);
+ }
  if(category==='Estilos de luta')return (styleKey&&styleImages[styleKey])||bffrCardImage(name);
  return bffrCardImage(name);
 }
 function inventoryImageFallback(item){
- const name=String(item.name||'').trim(),cat=itemCategory(item),type=String(item.type||'').toLowerCase();
- if(verifiedSeasonalAssetImages[name])return '';
- if(cat==='Materiais'||type==='material')return materialImgUrl(name)||itemLegacyImage(item)||'';
- if(cat==='Acessórios')return accessoryImages[name]||itemLegacyImage(item)||'';
- if(cat==='Espadas'||cat==='Armas')return weaponIcons[name]||itemLegacyImage(item)||'';
- if(cat==='Estilos de luta')return itemLegacyImage(item)||bffrCardImage(name);
- return itemLegacyImage(item)||bffrCardImage(name);
+ const name=String(item.name||'').trim(),category=itemCategory(item);
+ const primary=inventoryImage(item);
+ const alternate=bffrCardImage(category==='Espadas'||category==='Armas'?(name.toLowerCase()==='soul guitar'?'Skull Guitar':name):name);
+ if(alternate&&alternate!==primary)return alternate;
+ const legacy=itemLegacyImage(item);
+ if(legacy&&legacy!==primary)return legacy;
+ return '';
 }
 function inventoryDetails(){return ''}
 function renderAccountDirectory(){
@@ -698,7 +691,7 @@ function renderAccountDirectory(){
   const hasChristmasMaterials=inventoryRows.some(item=>['Christmas Stocking','Christmas Ornament'].includes(String(item.name||'').trim()));const activeCategory=hasChristmasMaterials&&categoryCounts.includes('Materiais')?'Materiais':categoryCounts.includes('Frutas')?'Frutas':categoryCounts[0];
   const cards=inventoryRows.map((item,index)=>{
    const src=inventoryImage(item),qty=itemCategory(item)==='Frutas'?1:Number(item.quantity??1),mastery=item.mastery===undefined||item.mastery===null?null:Number(item.mastery);
-   const fallback=inventoryImageFallback(item),isVerifiedHoliday=['Christmas Stocking','Christmas Ornament'].includes(String(item.name||'')),isSkull=item.name==='Skull Guitar'||item.name==='Soul Guitar',fallback2=isVerifiedHoliday?'':'https://blox-fruits.fandom.com/wiki/Special:FilePath/'+encodeURIComponent(String(item.name||'').replaceAll(' ','_'))+'?width=320';const fallbackClass='';const imgClass='inventory-item-art';const fallback3='';const img=src?'<img class="'+imgClass+'" loading="lazy" decoding="async" src="'+src+'" data-fallback="'+fallback+'" data-fallback2="'+fallback2+'" data-fallback3="'+fallback3+'" data-fallback-class="'+fallbackClass+'" alt="'+safeText(item.name)+'">':'<div class="inventory-item-art-fallback">✦</div>';
+   const fallback=inventoryImageFallback(item),avoidGenericFallback=['Candy','Christmas Ornament','Christmas Stocking','Elf Hat','Frosty Helmet','Gingerbread Crown','Holiday Cloak','Krampus Antlers Crown','Peppermint Helmet','Red Ribbon','Santa Hat','Skull Guitar','Soul Guitar'].includes(String(item.name||'').trim()),fallback2=avoidGenericFallback?'':'https://blox-fruits.fandom.com/wiki/Special:FilePath/'+encodeURIComponent(String(item.name||'').replaceAll(' ','_'))+'?width=320';const fallbackClass='';const imgClass='inventory-item-art';const fallback3='';const img=src?'<img class="'+imgClass+'" loading="lazy" decoding="async" src="'+src+'" data-fallback="'+fallback+'" data-fallback2="'+fallback2+'" data-fallback3="'+fallback3+'" data-fallback-class="'+fallbackClass+'" alt="'+safeText(item.name)+'">':'<div class="inventory-item-art-fallback">✦</div>';
    const cat=itemCategory(item);const rarity=itemRarity(item),difficulty=itemDifficulty(item);const showQuantity=cat==="Materiais"||cat==="Frutas";const chips=(rarity?'<span class="rarity-pill rarity-'+rarity.toLowerCase()+'">'+rarity+'</span>':'')+(item.ownershipPending?'<span class="inventory-chip ownership-pending-chip">Posse pendente</span>':'')+(difficulty?'<span class="difficulty-pill difficulty-'+difficulty.tier+'">'+difficulty.label+'</span>':'')+(showQuantity&&Number.isFinite(qty)&&qty>0?'<span class="inventory-chip">×'+qty.toLocaleString('pt-BR')+'</span>':'')+(mastery!==null&&Number.isFinite(mastery)?'<span class="inventory-chip mastery">Maestria '+mastery.toLocaleString('pt-BR')+'</span>':'')+(item.equipped?'<span class="inventory-chip equipped">Equipado</span>':'')+(String(item.type||'').toLowerCase()==='race'&&item.evolution!==undefined?'<span class="inventory-chip">V'+safeText(item.evolution)+'</span>':'');
    const normFruit=normalizeFruitRecord(item.name);const detailText=inventoryDetails(item);return '<article class="inventory-item'+(cat===activeCategory?'':' hidden')+'" data-inventory-category="'+safeText(cat)+'">'+img+'<div class="inventory-item-name">'+safeText(item.name)+(item.variants&&item.variants.length?' <small class="fruit-variant-label">'+safeText(item.variants.join(' + '))+'</small>':'')+'</div><div class="inventory-item-meta">'+chips+'</div>'+(detailText?'<details><summary>Detalhes</summary><p>'+safeText(detailText)+'</p></details>':'')+'</article>';
   }).join('');
