@@ -632,23 +632,22 @@ function itemLegacyImage(item){const name=String(item.name||"");const type=Strin
 function inventoryImage(item){
  const name=String(item.name||'').trim(),type=String(item.type||'').toLowerCase(),fruit=normalizeFruitRecord(name),category=itemCategory(item);
  const styleKey=Object.keys(styleImages).find(k=>k.toLowerCase()===name.toLowerCase());
- if(type==='material'){
-  if(name==='Christmas Ornament'||name==='Christmas Stocking')return bffrCardImage(name);
-  return materialImgUrl(name)||bffrCardImage(name);
- }
- if(type==='race')return raceImages[name]||bffrCardImage(name);
- if(name==='Skull Guitar'||name==='Soul Guitar')return bffrCardImage('Skull Guitar');
+ if(name==='Christmas Ornament'||name==='Christmas Stocking'||name==='Skull Guitar'||name==='Soul Guitar')return bffrCardImage(name==='Soul Guitar'?'Skull Guitar':name);
+ if(type==='material')return bffrCardImage(name);
+ if(type==='race')return bffrCardImage(name);
  if(type==='accessory'||type==='wear'||category==='Acessórios')return bffrCardImage(name);
  if(type==='physicalmoveset'||fruit)return fruitImages[fruit?.name||name]||bffrFruitImage(fruit?.name||name);
- if(category==='Espadas'||category==='Armas')return weaponIcons[name]||bffrCardImage(name);
+ if(category==='Espadas'||category==='Armas')return bffrCardImage(name);
  if(category==='Estilos de luta')return (styleKey&&styleImages[styleKey])||bffrCardImage(name);
  return bffrCardImage(name);
 }
 function inventoryImageFallback(item){
  const name=String(item.name||'').trim(),cat=itemCategory(item),type=String(item.type||'').toLowerCase();
  if(name==='Christmas Stocking'||name==='Christmas Ornament'||name==='Skull Guitar'||name==='Soul Guitar')return '';
+ if(cat==='Materiais'||type==='material')return materialImgUrl(name)||itemLegacyImage(item)||'';
  if(cat==='Acessórios')return accessoryImages[name]||itemLegacyImage(item)||'';
- if(cat==='Espadas'||cat==='Armas'||cat==='Estilos de luta'||type==='material')return itemLegacyImage(item)||bffrCardImage(name);
+ if(cat==='Espadas'||cat==='Armas')return weaponIcons[name]||itemLegacyImage(item)||'';
+ if(cat==='Estilos de luta')return itemLegacyImage(item)||bffrCardImage(name);
  return itemLegacyImage(item)||bffrCardImage(name);
 }
 function inventoryDetails(item){
