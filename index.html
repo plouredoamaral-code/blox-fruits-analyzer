@@ -126,18 +126,22 @@ html,body{height:100%;overflow:hidden}
   <div class="footer-note">A contagem ficará em zero até o scanner enviar os dados reais. Nenhuma conta fictícia é exibida como disponível.</div>
  </section>
  <section id="scanner" class="hidden">
-  <div class="hero"><div class="hero-label">Conexão do jogo</div><h2>Scanner & API</h2><p>O scanner coleta os dados da conta ativa, envia o relatório ao backend e mantém o status atualizado com heartbeat a cada cinco segundos.</p></div>
+  <div class="hero"><div class="hero-label">Central de conexão</div><h2>Scanner, ScriptNow & API</h2><p>Use esta área como central de controle. O site acompanha os dados recebidos; o ScriptNow Connect faz a ponte entre o executor Roblox e as ferramentas de gerenciamento do scanner.</p></div>
   <div class="stats">
-   <div class="stat"><div class="stat-top">API <span class="stat-icon">⌁</span></div><div class="stat-value" style="font-size:17px">Ativa</div><div class="stat-note">Edge Function publicada</div></div>
-   <div class="stat"><div class="stat-top">Banco <span class="stat-icon">▤</span></div><div class="stat-value" style="font-size:17px">Conectado</div><div class="stat-note">Supabase · São Paulo</div></div>
-   <div class="stat"><div class="stat-top">Versão do scanner <span class="stat-icon">↗</span></div><div class="stat-value">17</div><div class="stat-note">Rascunho em validação</div></div>
-   <div class="stat"><div class="stat-top">Heartbeat <span class="stat-icon">◉</span></div><div class="stat-value">5s</div><div class="stat-note">Intervalo configurado</div></div>
+   <div class="stat"><div class="stat-top">API <span class="stat-icon">⌁</span></div><div class="stat-value" style="font-size:17px">Ativa</div><div class="stat-note">Endpoint publicado no Supabase</div></div>
+   <div class="stat"><div class="stat-top">Banco <span class="stat-icon">▤</span></div><div class="stat-value" style="font-size:17px">Conectado</div><div class="stat-note">Supabase · sa-east-1</div></div>
+   <div class="stat"><div class="stat-top">Scanner salvo <span class="stat-icon">↗</span></div><div class="stat-value">v19</div><div class="stat-note">Rascunho, ainda não publicado</div></div>
+   <div class="stat"><div class="stat-top">Heartbeat <span class="stat-icon">◉</span></div><div class="stat-value">30s</div><div class="stat-note">Intervalo da versão 19</div></div>
   </div>
   <div class="panel">
-   <div class="section-head" style="margin-top:0"><div><h3>Instalação do scanner</h3><p>O script está salvo no ScriptNow. A versão 17 foi preparada como rascunho.</p></div></div>
-   <p class="muted" style="line-height:1.6">A versão pública ainda está na v4. A v17 envia inventário e heartbeat para esta API, mas permanece em rascunho até a validação de uma chamada real pelo executor. Não use o loadstring antigo esperando envio ao banco: ele ainda não contém essa integração.</p>
-   <div class="toolbar"><a class="view-btn" style="text-decoration:none;display:inline-block" href="https://scriptnow.net/dashboard/scripts/f3fc41ee-c3f4-4288-b09a-cd4c5ec1f0a3/versions" target="_blank" rel="noopener">Abrir versões do scanner ↗</a><a class="view-btn" style="text-decoration:none;display:inline-block" href="https://scriptnow.net/dashboard/scripts/f3fc41ee-c3f4-4288-b09a-cd4c5ec1f0a3" target="_blank" rel="noopener">Abrir painel ScriptNow ↗</a></div>
-   <div class="footer-note">A chave de ingestão não é exibida nesta página. Ela é usada pelo script e validada no backend; se vazar, pode ser revogada e substituída.</div>
+   <div class="section-head" style="margin-top:0"><div><h3>Conectar o ScriptNow ao painel</h3><p>O conector precisa rodar no executor; não pode ser substituído por um botão ou iframe dentro deste site.</p></div></div>
+   <p class="muted" style="line-height:1.7">1. Abra o ScriptNow Connect no mesmo computador onde o executor está disponível.<br>2. Conecte o executor seguindo as instruções exibidas pelo ScriptNow.<br>3. Mantenha o Roblox/Blox Fruits aberto para a sessão aparecer no gerenciador.<br>4. Depois que a sessão estiver conectada, valide o envio da versão 19 para a API antes de publicá-la.</p>
+   <div class="toolbar">
+    <a class="view-btn" style="text-decoration:none;display:inline-block" href="https://scriptnow.net/dashboard/connect" target="_blank" rel="noopener">Abrir ScriptNow Connect ↗</a>
+    <a class="view-btn" style="text-decoration:none;display:inline-block" href="https://scriptnow.net/dashboard/scripts/f3fc41ee-c3f4-4288-b09a-cd4c5ec1f0a3/versions" target="_blank" rel="noopener">Versões do scanner ↗</a>
+    <a class="view-btn" style="text-decoration:none;display:inline-block" href="https://scriptnow.net/dashboard/scripts/f3fc41ee-c3f4-4288-b09a-cd4c5ec1f0a3" target="_blank" rel="noopener">Painel ScriptNow ↗</a>
+   </div>
+   <div class="footer-note">Estado atual: nenhuma sessão Roblox está conectada e ainda não há relatórios de contas no banco. A página consulta o Supabase automaticamente a cada 10 segundos. A conexão do ScriptNow não é a mesma coisa que o envio de relatórios à API. Não publique o token de ingestão no site.</div>
   </div>
  </section>
 </main>
