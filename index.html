@@ -697,10 +697,6 @@ const verifiedChristmasImageSources={
  'red ribbon':'https://bffr.fr/wiki/assets/img/red-ribbon/card-400.webp',
  'santa hat':'https://bffr.fr/wiki/assets/img/santa-hat/card-400.webp'
 };
-const verifiedChristmasImageBackups={
- 'holiday cloak':'https://bffr.fr/wiki/assets/img/holiday-cloak/card-400.webp',
- 'frosty helmet':'https://bloxfruitsninja.com/_astro/accessory-frosty-helmet-cover.kmt50qcL_ZE6OJY.webp'
-};
 function inventoryImage(item){
  const name=String(item.name||'').trim(),type=String(item.type||'').toLowerCase(),fruit=normalizeFruitRecord(name),category=itemCategory(item);
  const normalizedName=name.toLowerCase();
@@ -719,7 +715,6 @@ function inventoryImage(item){
 }
 function inventoryImageFallback(item){
  const name=String(item.name||'').trim(),normalizedName=name.toLowerCase(),category=itemCategory(item);
- if(verifiedChristmasImageBackups[normalizedName])return verifiedChristmasImageBackups[normalizedName];
  if(isChristmasInventoryItem(item))return '';
  const primary=inventoryImage(item);
  const alternate=bffrCardImage(category==='Espadas'||category==='Armas'?(name.toLowerCase()==='soul guitar'?'Skull Guitar':name):name);
