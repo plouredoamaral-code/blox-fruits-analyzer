@@ -94,6 +94,36 @@ html,body{height:auto;min-height:100%;overflow-x:hidden;overflow-y:auto}
 .account-details{padding-bottom:4px}
 @media(max-width:680px){.main{height:auto;min-height:100vh;overflow:visible;padding:18px 12px 34px}.material-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.material-card{min-height:72px;padding:8px}.material-art,.material-fallback{width:42px;height:42px;flex-basis:42px}}
 
+
+/* Inventário visual por categoria */
+.account-status{display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;line-height:1;min-width:74px;padding:8px 11px;letter-spacing:.02em}
+.account-status:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;flex:0 0 7px}
+.race-warning{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0;padding:12px 14px;border:1px solid #36577a;background:#14263b;border-radius:11px;color:#e4efff}
+.race-warning strong{font-size:13px;line-height:1.35}
+.race-warning p{margin:0;text-align:right;font-size:12px;color:#a9caff;white-space:nowrap}
+.race-warning small{display:none!important}
+.inventory-browser{margin-top:15px;border:1px solid #293a52;border-radius:12px;background:#0d1624;padding:13px}
+.inventory-browser-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.inventory-browser-head h4{margin:0;color:#e8f0fc;font-size:13px}
+.inventory-browser-head span{font-size:10px;color:var(--muted)}
+.inventory-filters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.inventory-filter{border:1px solid #2b3d56;background:#142136;color:#aebdd1;border-radius:8px;padding:7px 10px;font-size:10px;font-weight:700;cursor:pointer}
+.inventory-filter.active{background:#29476b;border-color:#5e85b8;color:#fff}
+.inventory-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:8px}
+.inventory-item{min-width:0;border:1px solid #293b54;border-radius:10px;background:linear-gradient(145deg,#17253a,#101827);padding:10px;display:flex;flex-direction:column;gap:7px}
+.inventory-item-art{width:100%;height:76px;object-fit:contain;filter:drop-shadow(0 4px 8px #0008)}
+.inventory-item-art-fallback{width:100%;height:76px;display:grid;place-items:center;border-radius:8px;background:#1d304a;color:#9fc0ff;font-size:24px}
+.inventory-item-name{font-size:11px;line-height:1.35;font-weight:800;color:#e9f1fc;overflow-wrap:anywhere}
+.inventory-item-meta{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.inventory-chip{font-size:9px;color:#b8c9df;background:#1c2d43;border:1px solid #304660;border-radius:6px;padding:4px 6px}
+.inventory-chip.mastery{color:#b9d7ff;border-color:#385d87;background:#1a3452}
+.inventory-chip.equipped{color:#8ee4ba;border-color:#2d7055;background:#173c31}
+.inventory-item details{border-top:1px solid #ffffff12;padding-top:6px}
+.inventory-item summary{cursor:pointer;color:#9fc0ff;font-size:10px;font-weight:700}
+.inventory-item details p{margin:6px 0 0;color:#9baac0;font-size:10px;line-height:1.5;overflow-wrap:anywhere}
+.inventory-empty{grid-column:1/-1;padding:18px;text-align:center;color:var(--muted);font-size:11px;border:1px dashed #30425a;border-radius:9px}
+@media(max-width:680px){.race-warning{align-items:flex-start;flex-direction:column;gap:5px}.race-warning p{text-align:left;white-space:normal}.inventory-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.inventory-item{padding:8px}}
+
 </style>
 </head>
 <body>
@@ -236,7 +266,50 @@ function renderOverview(){const total=accounts.length,online=accounts.filter(a=>
 async function loadAccounts(){try{const r=await fetch(SUPABASE_URL+'/rest/v1/bfa_accounts?select=*&order=updated_at.desc',{headers:{apikey:SUPABASE_KEY,Authorization:'Bearer '+SUPABASE_KEY}});if(!r.ok)throw new Error('API '+r.status);const rows=await r.json();accounts=rows.map(x=>({account_id:x.account_id,name:x.name,level:x.level||0,sea:x.sea,beli:x.beli,fragments:x.fragments,race:x.race,fruit:x.fruit,payload:x.payload||{},beli:x.beli,fragments:x.fragments,last_seen:x.last_seen,inventory:Array.isArray(x.inventory)?x.inventory:[],materials:x.materials||[],status:status(x)}));renderOverview();renderCategories();renderFruits()}catch(e){console.warn('Blox Analyzer API:',e)}}
 
 function safeText(v){return String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;")}
-function raceCheck(a){const r=a.payload?.race||{},tc=r.templeClock||{},gp=r.gearProgress||{},up=r.upgradeRace||{};const sc=up.statusCode===null||up.statusCode===undefined?null:Number(up.statusCode);const full=up.fullGear===true||sc===5;const aVal=r.rawFields?.A===null||r.rawFields?.A===undefined?NaN:Number(r.rawFields.A);const bVal=r.rawFields?.B===null||r.rawFields?.B===undefined?NaN:Number(r.rawFields.B);const cVal=r.rawFields?.C===null||r.rawFields?.C===undefined?NaN:Number(r.rawFields.C);const v4=!!(r.v4||Number(r.evolutionLevel)>=4);const derived= v4&&Number.isFinite(aVal)&&Number.isFinite(bVal)&&Number.isFinite(cVal);const extra=derived?Math.max(0,Math.min(3,aVal+bVal)):null;const cLevel=derived?Math.max(0,Math.min(5,cVal)):null;const derivedOwned=derived?(full?5:1+extra+(cLevel>=1?1:0)):null;const gearCount=up.gearsOwned??gp.totalKnown??derivedOwned;const gearLeft=up.gearsRemaining??gp.gearsRemaining??(derivedOwned===null?null:Math.max(0,5-derivedOwned));const gearTrials=up.gearTrialsRemaining??gp.gearTrialsRemaining??(derived?Math.max(0,3-extra):null);const clockTrial=up.clockTrialRemaining??gp.clockTrialRemaining??(derived?(full?0:1):null);const explicitTrials=up.trialsRemainingToFull??gp.trialsRemaining??tc.trialsRemaining;const trialValue=explicitTrials===null||explicitTrials===undefined?null:Number(explicitTrials);const trials=Number.isFinite(trialValue)?trialValue:(derived?(full?0:gearTrials+clockTrial):null);const ts=up.trainingSessionsRemaining===null||up.trainingSessionsRemaining===undefined?null:Number(up.trainingSessionsRemaining);const tierC=up.trainingGearLevel??gp.trainingGearLevel??r.raceTierC??(derived?cLevel:null);const trainLeft=up.trainingGearLevelsRemaining??gp.trainingGearLevelsRemaining??(derived?Math.max(0,5-cLevel):null);return {name:a.race||r.name||'Não identificada',v4,full,trials,gearTrialsRemaining:gearTrials===null?null:Number(gearTrials),clockTrialRemaining:clockTrial===null?null:Number(clockTrial),upgradeStatus:up.statusLabel||null,nextTrialReady:up.nextTrialReady===true||sc===0,trainingSessionsRemaining:Number.isFinite(ts)?ts:null,trainingGearLevel:tierC===null?null:Number(tierC),trainingGearLevelsRemaining:trainLeft===null?null:Number(trainLeft),fragmentsCost:up.fragmentsCost??null,raceV4Progress:up.raceV4ProgressState??null,gearsOwned:gearCount===null?null:Number(gearCount),gearsRemaining:gearLeft===null?null:Number(gearLeft),raw:[r.rawFields?.A??'?',r.rawFields?.B??'?',r.rawFields?.C??'?'].join(' / ')}}
+function raceCheck(a){const r=a.payload?.race||{},tc=r.templeClock||{},gp=r.gearProgress||{},up=r.upgradeRace||{};const sc=up.statusCode===null||up.statusCode===undefined?null:Number(up.statusCode);const full=up.fullGear===true||sc===5;const aVal=r.rawFields?.A===null||r.rawFields?.A===undefined?NaN:Number(r.rawFields.A);const bVal=r.rawFields?.B===null||r.rawFields?.B===undefined?NaN:Number(r.rawFields.B);const cVal=r.rawFields?.C===null||r.rawFields?.C===undefined?NaN:Number(r.rawFields.C);const v4=!!(r.v4||Number(r.evolutionLevel)>=4);const derived= v4&&Number.isFinite(aVal)&&Number.isFinite(bVal)&&Number.isFinite(cVal);const extra=derived?Math.max(0,Math.min(3,aVal+bVal)):null;const cLevel=derived?Math.max(0,Math.min(5,cVal)):null;const derivedOwned=derived?(full?5:1+extra+(cLevel>=5?1:0)):null;const gearCount=up.gearsOwned??gp.totalKnown??derivedOwned;const gearLeft=up.gearsRemaining??gp.gearsRemaining??(derivedOwned===null?null:Math.max(0,5-derivedOwned));const gearTrials=up.gearTrialsRemaining??gp.gearTrialsRemaining??(derived?Math.max(0,3-extra):null);const clockTrial=up.clockTrialRemaining??gp.clockTrialRemaining??(derived?(full?0:1):null);const explicitTrials=up.trialsRemainingToFull??gp.trialsRemaining??tc.trialsRemaining;const trialValue=explicitTrials===null||explicitTrials===undefined?null:Number(explicitTrials);const trials=Number.isFinite(trialValue)?trialValue:(derived?(full?0:gearTrials+clockTrial):null);const ts=up.trainingSessionsRemaining===null||up.trainingSessionsRemaining===undefined?null:Number(up.trainingSessionsRemaining);const tierC=up.trainingGearLevel??gp.trainingGearLevel??r.raceTierC??(derived?cLevel:null);const trainLeft=up.trainingGearLevelsRemaining??gp.trainingGearLevelsRemaining??(derived?Math.max(0,5-cLevel):null);return {name:a.race||r.name||'Não identificada',v4,full,trials,gearTrialsRemaining:gearTrials===null?null:Number(gearTrials),clockTrialRemaining:clockTrial===null?null:Number(clockTrial),upgradeStatus:up.statusLabel||null,nextTrialReady:up.nextTrialReady===true||sc===0,trainingSessionsRemaining:Number.isFinite(ts)?ts:null,trainingGearLevel:tierC===null?null:Number(tierC),trainingGearLevelsRemaining:trainLeft===null?null:Number(trainLeft),fragmentsCost:up.fragmentsCost??null,raceV4Progress:up.raceV4ProgressState??null,gearsOwned:gearCount===null?null:Number(gearCount),gearsRemaining:gearLeft===null?null:Number(gearLeft),raw:[r.rawFields?.A??'?',r.rawFields?.B??'?',r.rawFields?.C??'?'].join(' / ')}}
+function itemCategory(item){
+ const type=String(item.type||'').toLowerCase(),name=String(item.name||'').toLowerCase();
+ if(type==='material')return 'Materiais';
+ if(type==='physicalmoveset')return 'Frutas';
+ if(type==='accessory')return 'Acessórios';
+ if(type==='ability')return 'Habilidades';
+ if(type==='fish')return 'Peixes';
+ if(type==='bait')return 'Iscas';
+ if(type==='potion')return 'Consumíveis';
+ if(type==='rod')return 'Equipamentos';
+ if(type==='scroll')return 'Pergaminhos';
+ if(type==='skin')return 'Skins';
+ if(type==='mutation')return 'Mutações';
+ if(type==='race')return 'Raças';
+ if(type==='title')return 'Títulos';
+ if(type==='profilebackground')return 'Fundos';
+ if(type==='tool')return 'Outros';
+ if(type==='moveset'){
+  const styles=['combat','dark step','electric','water kung fu','dragon breath','superhuman','death step','electric claw','dragon talon','godhuman','sharkman karate','sanguine art'];
+  const guns=['acidum rifle','bazooka','bizarre revolver','cannon','dual flintlock','flintlock','kabucha','magma blaster','musket','refined slingshot','slingshot','venom bow','dragonstorm'];
+  if(styles.includes(name))return 'Estilos de luta';
+  if(guns.includes(name))return 'Armas';
+  return 'Espadas';
+ }
+ return 'Outros';
+}
+function inventoryImage(item){
+ const name=String(item.name||'');
+ if(item.type==='Material')return materialImgUrl(name);
+ if(item.type==='PhysicalMoveset')return imgUrl(canonicalFruitName(name));
+ return 'https://blox-fruits.fandom.com/wiki/Special:FilePath/'+encodeURIComponent(name.replaceAll(' ','_'))+'?width=160';
+}
+function inventoryDetails(item){
+ const parts=[];
+ if(item.accessoryLevel!==undefined)parts.push('Nível: '+item.accessoryLevel);
+ if(item.accessoryGrade!==undefined)parts.push('Grau: '+item.accessoryGrade);
+ if(item.accessoryExp!==undefined)parts.push('EXP: '+item.accessoryExp);
+ if(item.upgradeCount!==undefined)parts.push('Melhorias: '+item.upgradeCount);
+ if(item.evolution!==undefined)parts.push('Evolução: '+item.evolution);
+ if(Array.isArray(item.awakenings)&&item.awakenings.length)parts.push('Despertares: '+item.awakenings.join(', '));
+ if(item.accessoryModifiers!==undefined)parts.push('Modificadores: '+JSON.stringify(item.accessoryModifiers));
+ return parts.join(' · ')||'Sem detalhes adicionais enviados pelo scanner.';
+}
 function renderAccountDirectory(){
  const hidden=new Set(JSON.parse(localStorage.getItem('bfa_hidden_accounts')||'[]'));
  const visible=accounts.filter(a=>!hidden.has(a.account_id));
@@ -249,25 +322,31 @@ function renderAccountDirectory(){
  const rows=visible.filter(a=>(filter==='all'||status(a).toLowerCase()===filter)&&(a.name+' '+a.account_id).toLowerCase().includes(q));
  document.getElementById('accountDirectory').innerHTML=rows.map(a=>{
   const r=raceCheck(a);
-  const aggregateItems=(items)=>{const map=new Map();for(const x of (Array.isArray(items)?items:[])){const rawName=String(x.name||x.Name||x.displayName||x.itemName||'Item').trim();const fruit=fruitCatalog.find(([fruitName])=>fruitMatches(rawName,fruitName));const name=fruit?fruit[0]:rawName;const key=name.toLowerCase().replace(/\s+/g,' ');const qty=Number(x.quantity??1);const old=map.get(key);if(old)old.quantity+=qty;else map.set(key,{name,quantity:qty})}return [...map.values()].sort((x,y)=>x.name.localeCompare(y.name))};
-  const inventoryRows=aggregateItems(a.inventory);const inventory=inventoryRows.slice(0,160).map(x=>safeText(x.name)+' ×'+x.quantity.toLocaleString('pt-BR')).join(' · ')||'Sem itens recebidos';
-  const materialRows=aggregateItems(a.materials);const materialCards=materialRows.map(x=>{const name=String(x.name||'Material');const src=materialImgUrl(name);const qty=Number(x.quantity??1);const art=src?'<img class="material-art" loading="lazy" src="'+src+'" alt="'+safeText(name)+'" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'grid\'"><span class="material-fallback">✦</span>':'<span class="material-fallback" style="display:grid">✦</span>';return '<article class="material-card">'+art+'<div class="material-copy"><div class="material-name">'+safeText(name)+'</div><div class="material-quantity">×'+qty.toLocaleString('pt-BR')+'</div></div></article>'}).join('')||'<div class="empty">Nenhum material recebido.</div>';
-  return '<article class="account-card"><div class="account-card-top"><div><h3>'+safeText(a.name)+'</h3><div class="account-id">ID '+safeText(a.account_id)+'</div></div><span class="account-status '+(status(a)==='Online'?'is-online':'is-offline')+'">'+status(a)+'</span></div><div class="account-summary"><span><b>Level</b>'+Number(a.level).toLocaleString('pt-BR')+'</span><span><b>Sea</b>'+safeText(a.sea||'—')+'</span><span><b>Raça</b>'+safeText(r.name)+'</span><span><b>Fruta</b>'+safeText(displayFruitName(a.fruit||'—'))+'</span></div><details class="account-details" open><summary>Perfil completo da conta</summary><div class="detail-grid"><div><b>Beli</b>'+Number(a.beli||0).toLocaleString('pt-BR')+'</div><div><b>Fragments</b>'+Number(a.fragments||0).toLocaleString('pt-BR')+'</div><div><b>Itens</b>'+(a.inventory||[]).length+'</div><div><b>Materiais</b>'+(a.materials||[]).length+'</div><div><b>Último sinal</b>'+new Date(a.last_seen).toLocaleString('pt-BR')+'</div></div><div class="race-warning"><strong>Raça '+safeText(r.name)+' · '+(r.full?'V4 FULL':r.v4?'V4 desbloqueada':'V4 não confirmada')+'</strong><p>'+(r.full?'Todas as etapas de V4 foram confirmadas pelo dado retornado pelo jogo.':r.trials!==null?'Faltam '+r.trials+' trials para V4 full ('+(r.gearTrialsRemaining??'?')+' para as engrenagens de habilidade e '+(r.clockTrialRemaining??'?')+' trial final do Ancient Clock).':r.nextTrialReady?'Status do jogo: pronta para a próxima trial.':r.upgradeStatus?'Status do jogo: '+r.upgradeStatus+'.':'Trials restantes: sem dados confirmados nesta sessão.')+'</p><small>Engrenagens: '+(r.gearsOwned===null?'não confirmadas':r.gearsOwned)+(r.gearsOwned===null?'':' · engrenagens: '+r.gearsOwned+'/5')+(r.gearsRemaining===null?'':' · faltam '+r.gearsRemaining)+(r.trainingGearLevel===null?'':' · treinamento C: '+r.trainingGearLevel+'/5')+(r.trainingGearLevelsRemaining===null?'':' · níveis de treino faltantes: '+r.trainingGearLevelsRemaining)+(r.trainingSessionsRemaining===null?'':' · sessões restantes: '+r.trainingSessionsRemaining)+(r.fragmentsCost===null?'':' · custo: '+r.fragmentsCost+' fragments')+(r.raceV4Progress===null?'':' · estado do puzzle: '+r.raceV4Progress)+' | Campos brutos A / B / C: '+safeText(r.raw)+'</small></div><div class="detail-columns"><section class="materials-section"><h4>Materiais da conta <span class="materials-total">'+materialRows.length+' tipos registrados</span></h4><div class="material-grid">'+materialCards+'</div></section><details class="inventory-details"><summary>Ver inventário completo ('+(a.inventory||[]).length+' itens)</summary><p>'+inventory+'</p></details></div></details>'+(status(a)==='Offline'?'<button class="remove-account" data-remove="'+safeText(a.account_id)+'">Remover desta lista</button>':'<span class="remove-hint">Remoção disponível quando offline.</span>')+'</article>'
+  const aggregate=(items)=>{const map=new Map();for(const raw of (Array.isArray(items)?items:[])){const x={...raw};const rawName=String(x.name||x.Name||x.displayName||x.itemName||'Item').trim();const fruit=x.type==='PhysicalMoveset'?fruitCatalog.find(([n])=>fruitMatches(rawName,n)):null;const name=fruit?fruit[0]:rawName;const type=String(x.type||'Other');const key=type+'|'+name.toLowerCase().replace(/\s+/g,' ');const old=map.get(key);if(old){old.quantity+=Number(x.quantity??1);if(Number(x.mastery||0)>Number(old.mastery||0))old.mastery=x.mastery;old.equipped=old.equipped||x.equipped}else map.set(key,{...x,name,type,quantity:Number(x.quantity??1)})}return [...map.values()].sort((x,y)=>x.name.localeCompare(y.name))};
+  const rawInventory=(a.inventory||[]).filter(x=>x.type!=='Material');
+  const materialSource=(Array.isArray(a.materials)&&a.materials.length?a.materials:(a.inventory||[]).filter(x=>x.type==='Material')).map(x=>({...x,type:'Material'}));
+  const inventoryRows=aggregate([...rawInventory,...materialSource]);
+  const categoryCounts=[...new Set(inventoryRows.map(itemCategory))];
+  const cards=inventoryRows.map((item,index)=>{
+   const src=inventoryImage(item),qty=Number(item.quantity??1),mastery=item.mastery===undefined||item.mastery===null?null:Number(item.mastery);
+   const img=src?'<img class="inventory-item-art" loading="lazy" src="'+src+'" alt="'+safeText(item.name)+'" onerror="this.outerHTML=\\'<div class=&quot;inventory-item-art-fallback&quot;>✦</div>\\'">':'<div class="inventory-item-art-fallback">✦</div>';
+   const chips='<span class="inventory-chip">'+safeText(itemCategory(item))+'</span>'+(qty>1?'<span class="inventory-chip">×'+qty.toLocaleString('pt-BR')+'</span>':'')+(mastery!==null&&Number.isFinite(mastery)?'<span class="inventory-chip mastery">Maestria '+mastery.toLocaleString('pt-BR')+'</span>':'')+(item.equipped?'<span class="inventory-chip equipped">Equipado</span>':'');
+   return '<article class="inventory-item" data-inventory-category="'+safeText(itemCategory(item))+'">'+img+'<div class="inventory-item-name">'+safeText(item.name)+'</div><div class="inventory-item-meta">'+chips+'</div><details><summary>Detalhes</summary><p>'+safeText(inventoryDetails(item))+'<br>ID: '+safeText(item.id||'—')+' · Tipo: '+safeText(item.type||'—')+'</p></details></article>';
+  }).join('');
+  const filters=['Todos',...categoryCounts];
+  const filterHtml=filters.map((name,i)=>'<button class="inventory-filter '+(i===0?'active':'')+'" data-inventory-filter="'+safeText(name)+'">'+safeText(name)+'</button>').join('');
+  const raceTitle='Raça '+safeText(r.name)+' · '+(r.v4?'V4':'V4 não confirmada');
+  const raceProgress=r.full?'V4 completa':r.trials!==null?'Faltam '+r.trials+' trials':'Progresso não confirmado';
+  return '<article class="account-card"><div class="account-card-top"><div><h3>'+safeText(a.name)+'</h3><div class="account-id">ID '+safeText(a.account_id)+'</div></div><span class="account-status '+(status(a)==='Online'?'is-online':'is-offline')+'">'+status(a)+'</span></div><div class="account-summary"><span><b>Level</b>'+Number(a.level).toLocaleString('pt-BR')+'</span><span><b>Sea</b>'+safeText(a.sea||'—')+'</span><span><b>Raça</b>'+safeText(r.name)+'</span><span><b>Fruta</b>'+safeText(displayFruitName(a.fruit||'—'))+'</span></div><details class="account-details"><summary>Perfil completo da conta</summary><div class="detail-grid"><div><b>Beli</b>'+Number(a.beli||0).toLocaleString('pt-BR')+'</div><div><b>Fragments</b>'+Number(a.fragments||0).toLocaleString('pt-BR')+'</div><div><b>Itens</b>'+inventoryRows.length+'</div><div><b>Materiais</b>'+inventoryRows.filter(x=>x.type==='Material').length+'</div><div><b>Último sinal</b>'+new Date(a.last_seen).toLocaleString('pt-BR')+'</div></div><div class="race-warning"><strong>'+raceTitle+'</strong><p>'+raceProgress+'</p><small>'+safeText(r.raw)+'</small></div><section class="inventory-browser"><div class="inventory-browser-head"><h4>Inventário</h4><span>'+inventoryRows.length+' itens · '+categoryCounts.length+' categorias</span></div><div class="inventory-filters">'+filterHtml+'</div><div class="inventory-grid">'+(cards||'<div class="inventory-empty">Nenhum item recebido.</div>')+'</div></section></details>'+(status(a)==='Offline'?'<button class="remove-account" data-remove="'+safeText(a.account_id)+'">Remover desta lista</button>':'<span class="remove-hint">Remoção disponível quando offline.</span>')+'</article>';
  }).join('')||'<div class="panel empty"><strong>Nenhuma conta encontrada</strong>Altere a pesquisa ou o filtro.</div>';
+ document.querySelectorAll('[data-inventory-filter]').forEach(button=>button.addEventListener('click',()=>{
+  const card=button.closest('.account-card');if(!card)return;
+  card.querySelectorAll('[data-inventory-filter]').forEach(x=>x.classList.toggle('active',x===button));
+  const selected=button.dataset.inventoryFilter;
+  card.querySelectorAll('[data-inventory-category]').forEach(item=>item.classList.toggle('hidden',selected!=='Todos'&&item.dataset.inventoryCategory!==selected));
+ }));
  document.querySelectorAll('[data-remove]').forEach(b=>b.addEventListener('click',()=>{const id=b.dataset.remove;const a=accounts.find(x=>x.account_id===id);if(!a||status(a)!=='Offline')return;if(!confirm('Ocultar '+a.name+' desta lista neste navegador? O registro do banco continuará salvo.'))return;const ids=new Set(JSON.parse(localStorage.getItem('bfa_hidden_accounts')||'[]'));ids.add(id);localStorage.setItem('bfa_hidden_accounts',JSON.stringify([...ids]));renderAccountDirectory()}));
 }
-function renderFruits(){
- const q=(document.getElementById('fruitSearch').value||'').toLowerCase(),rar=document.getElementById('fruitRarity').value,sort=document.getElementById('fruitSort').value;
- const stats=fruitCatalog.map(([name,rarity,price])=>{let units=0,owners=[];for(const a of accounts){const found=(a.inventory||[]).filter(x=>fruitMatches(invName(x),name));const qty=found.reduce((s,x)=>s+Number(x.quantity??1),0);if(qty>0){units+=qty;owners.push({a,qty})}}return{name,rarity,price,units,owners}});
- let rows=stats.filter(x=>(rar==='all'||x.rarity===rar)&&x.name.toLowerCase().includes(q));
- if(sort==='units')rows.sort((a,b)=>b.units-a.units);else if(sort==='owners')rows.sort((a,b)=>b.owners.length-a.owners.length);else if(sort==='name')rows.sort((a,b)=>a.name.localeCompare(b.name));else rows.sort((a,b)=>b.price-a.price);
- document.getElementById('fruitGrid').innerHTML=rows.map(x=>'<article class="fruit-card"><img class="fruit-art" loading="lazy" src="'+imgUrl(x.name)+'" alt="'+safeText(x.name)+'" onerror="this.style.display=\'none\'"><div class="fruit-copy"><div class="fruit-name">'+safeText(x.name)+'</div><div class="fruit-price">'+x.price.toLocaleString('pt-BR')+' Beli</div><div class="fruit-count">'+x.units.toLocaleString('pt-BR')+' unidades</div><div class="fruit-count">'+x.owners.length.toLocaleString('pt-BR')+' contas</div><span class="rarity-pill rarity-'+x.rarity.toLowerCase()+'">'+x.rarity+'</span>'+(x.owners.length?'<details class="fruit-owners"><summary>Ver contas que possuem</summary>'+x.owners.map(o=>'<div class="fruit-owner-row"><strong>'+safeText(o.a.name)+'</strong><span>'+o.qty+'x · '+status(o.a)+'</span></div>').join('')+'</details>':'')+'</div></article>').join('');
- document.getElementById('fruitTypes').textContent=stats.filter(x=>x.units>0).length;
- document.getElementById('fruitUnits').textContent=stats.reduce((s,x)=>s+x.units,0);
- document.getElementById('fruitOwners').textContent=new Set(accounts.filter(a=>(a.inventory||[]).some(x=>fruitCatalog.some(([n])=>fruitMatches(invName(x),n)))).map(a=>a.account_id)).size;
- document.getElementById('fruitRarities').textContent=new Set(stats.filter(x=>x.units>0).map(x=>x.rarity)).size;
-}
-
 document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));['overview','fruits','accounts','explore','scanner'].forEach(id=>document.getElementById(id).classList.toggle('hidden',id!==b.dataset.tab));document.getElementById('heading').textContent=b.textContent.trim();if(b.dataset.tab!=='accounts')document.getElementById('results').classList.add('hidden');if(b.dataset.tab==='explore')renderAccountDirectory()}));
 ['categorySearch','categorySort'].forEach(id=>document.getElementById(id).addEventListener(id==='categorySearch'?'input':'change',renderCategories));
 document.getElementById('fruitSearch').addEventListener('input',renderFruits);document.getElementById('fruitRarity').addEventListener('change',renderFruits);document.getElementById('fruitSort').addEventListener('change',renderFruits);document.getElementById('accountSearch').addEventListener('input',renderAccountDirectory);document.getElementById('accountStatus').addEventListener('change',renderAccountDirectory);document.getElementById('accountSearch').addEventListener('input',renderAccountDirectory);document.getElementById('accountStatus').addEventListener('change',renderAccountDirectory);
