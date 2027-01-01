@@ -181,10 +181,10 @@ html,body{height:auto;min-height:100%;overflow-x:hidden;overflow-y:auto}
  <div class="brand"><div class="brand-mark">B</div><div class="brand-name">BLOX <span>ANALYZER</span></div></div>
  <div class="nav-label">Workspace</div>
  <nav class="nav">
-  <button class="active" data-tab="overview"><span class="nav-icon">▦</span>Visão geral</button>
-  <button data-tab="fruits"><span class="nav-icon">✦</span>Frutas</button>
-  <button data-tab="accounts"><span class="nav-icon">▣</span>Controle de contas</button><button data-tab="explore"><span class="nav-icon">◫</span>Explorar contas</button>
-  <button data-tab="scanner"><span class="nav-icon">⌘</span>Scanner / API</button>
+  <button class="active" data-tab="overview"><span class="nav-icon">🏠</span>Visão geral</button>
+  <button data-tab="fruits"><span class="nav-icon">🍇</span>Frutas</button>
+  <button data-tab="accounts"><span class="nav-icon">🗂️</span>Controle de contas</button><button data-tab="explore"><span class="nav-icon">👥</span>Explorar contas</button>
+  <button data-tab="scanner"><span class="nav-icon">🔌</span>Scanner / API</button>
  </nav>
  <div class="side-bottom"><div><span class="live-dot"></span><strong>Scanner não conectado</strong></div><p>Os dados aparecerão aqui assim que a integração com o scanner estiver ativa.</p></div>
 </aside>
@@ -204,7 +204,7 @@ html,body{height:auto;min-height:100%;overflow-x:hidden;overflow-y:auto}
  </section>
 
  <section id="fruits" class="hidden">
-  <div class="fruit-page-head"><h2>Frutas</h2><div class="search"><input id="fruitSearch" placeholder="Pesquisar fruta..."></div></div>
+  <div class="fruit-page-head"><h2>🍇 Frutas</h2><div class="search"><input id="fruitSearch" placeholder="Pesquisar fruta..."></div></div>
   <div id="fruitGrid" class="fruit-grid"></div>
  </section>
 
@@ -318,7 +318,7 @@ function renderCategories(){const q=(document.getElementById('categorySearch').v
 function showAccounts(n){const c=categories.find(x=>x.n===n);const found=accounts.filter(a=>matches(a,c));const el=document.getElementById('results');el.classList.remove('hidden');el.innerHTML='<div class="section-head"><div><h3>Conta '+n+' · disponíveis</h3><p>'+c.items.join(' + ')+'</p></div><span class="section-count">'+found.length+' encontradas</span></div><div class="panel">'+(found.length?'<div class="table-wrap"><table class="table"><thead><tr><th>Conta</th><th>Level</th><th>Status</th><th>Sea</th></tr></thead><tbody>'+found.map(a=>'<tr><td>'+a.name+'</td><td>'+a.level+'</td><td>'+status(a)+'</td><td>'+ (a.sea||'—')+'</td></tr>').join('')+'</tbody></table></div>':'<div class="empty"><strong>Nenhuma conta disponível</strong>Quando o scanner enviar os dados, as correspondências aparecerão aqui.</div>')+'</div>';el.scrollIntoView({behavior:'smooth',block:'nearest'})}
 function status(a){return Date.now()-new Date(a.last_seen).getTime()<25000?'Online':'Offline'}
 function fruitInventoryForAccount(account){const map=new Map();const add=(value,qty=1)=>{const f=normalizeFruitRecord(value);if(!f)return;const old=map.get(f.name)||{name:f.name,quantity:0,variants:[]};old.quantity=Math.max(old.quantity,Math.max(1,Number(qty)||1));if(f.variant&&!old.variants.includes(f.variant))old.variants.push(f.variant);map.set(f.name,old)};for(const item of (account.inventory||[])){const type=String(item.type||"").toLowerCase();if(item.owned===false||!["physicalmoveset","moveset"].includes(type))continue;add(invName(item),item.quantity??1)}add(account.fruit,1);return map}
-function fruitDisplayImage(name){if(name==="Dragon")return '<div class="fruit-variant-art"><div><img loading="lazy" src="https://static.wikia.nocookie.net/roblox-blox-piece/images/4/4b/Dragon_%28East%29_Fruit.png/revision/latest/scale-to-width-down/1200?cb=20241222155214" data-fallback="'+bffrFruitImage("Dragon")+'" alt="Dragon East"><small>East</small></div><div><img loading="lazy" src="https://static.tradekitsune.com/product/bloxfruits/dragon-west-bloxfruits-tradekitsune.webp" data-fallback="'+bffrFruitImage("Dragon")+'" alt="Dragon West"><small>West</small></div></div>';const src=bffrFruitImage(name),fallback=imgUrl(name),fallback2=bffrCardImage(name);return '<img class="fruit-art" loading="lazy" src="'+src+'" data-fallback="'+fallback+'" data-fallback2="'+fallback2+'" alt="'+safeText(name)+'">'}
+function fruitDisplayImage(name){if(name==="Dragon")return '<div class="fruit-variant-art"><div><img loading="lazy" src="https://static.wikia.nocookie.net/roblox-blox-piece/images/4/4b/Dragon_%28East%29_Fruit.png/revision/latest/scale-to-width-down/1200?cb=20241222155214" data-fallback="'+bffrFruitImage("Dragon")+'" data-fallback2="https://blox-fruits.fandom.com/wiki/Special:FilePath/Dragon_(East)_Fruit?width=320" alt="Dragon East"><small>East</small></div><div><img loading="lazy" src="https://static.tradekitsune.com/product/bloxfruits/dragon-west-bloxfruits-tradekitsune.webp" data-fallback="'+bffrFruitImage("Dragon")+'" data-fallback2="https://blox-fruits.fandom.com/wiki/Special:FilePath/Dragon_(West)_Fruit?width=320" alt="Dragon West"><small>West</small></div></div>';const src=bffrFruitImage(name),fallback=imgUrl(name),fallback2=bffrCardImage(name),fallback3='https://blox-fruits.fandom.com/wiki/Special:FilePath/'+encodeURIComponent(name.replaceAll(' ','_')+'_Fruit')+'?width=320';return '<img class="fruit-art" loading="lazy" src="'+src+'" data-fallback="'+fallback+'" data-fallback2="'+fallback2+'" data-fallback3="'+fallback3+'" alt="'+safeText(name)+'">'}
 function renderFruits(){
  const q=(document.getElementById("fruitSearch").value||"").toLowerCase();
  const rows=[...fruitCatalog].sort((a,b)=>b[2]-a[2]||a[0].localeCompare(b[0])).filter(([name])=>name.toLowerCase().includes(q));
@@ -328,7 +328,7 @@ function renderFruits(){
   const ownerList=owners.length?'<details class="fruit-owners"><summary>👥 Ver contas ('+owners.length+')</summary>'+owners.map(({account,fruit})=>'<div class="fruit-owner-row"><strong>'+safeText(account.name)+'</strong><span>×'+fruit.quantity.toLocaleString("pt-BR")+(fruit.variants.length?' · '+safeText(fruit.variants.join(" + ")):"")+'</span></div>').join("")+'</details>':'<div class="fruit-no-owners">Nenhuma conta com esta fruta</div>';
   return '<article class="fruit-card">'+fruitDisplayImage(name)+'<div class="fruit-copy"><div class="fruit-name">'+(fruitEmojis[name]||"🍇")+' '+safeText(name)+'</div><div class="fruit-count">'+owners.length+' contas · '+quantity+' unidades</div><span class="rarity-pill rarity-'+rarity.toLowerCase()+'">'+rarity+'</span>'+ownerList+'</div></article>';
  }).join("");
- document.querySelectorAll("#fruitGrid img").forEach(img=>img.addEventListener("error",()=>{if(img.dataset.fallback){const next=img.dataset.fallback;img.dataset.fallback="";img.src=next;return}if(img.dataset.fallback2){const next=img.dataset.fallback2;img.dataset.fallback2="";img.src=next;return}img.style.opacity=".25"}));
+ document.querySelectorAll("#fruitGrid img").forEach(img=>img.addEventListener("error",()=>{if(img.dataset.fallback){const next=img.dataset.fallback;img.dataset.fallback="";img.src=next;return}if(img.dataset.fallback2){const next=img.dataset.fallback2;img.dataset.fallback2="";img.src=next;return}if(img.dataset.fallback3){const next=img.dataset.fallback3;img.dataset.fallback3="";img.src=next;return}img.style.opacity=".25"}));
 }
 function renderOverview(){const total=accounts.length,online=accounts.filter(a=>status(a)==='Online').length,offline=total-online,fruits=fruitCatalog.filter(([n])=>accounts.some(a=>fruitInventoryForAccount(a).has(n))).length;const vals=document.querySelectorAll('#overview .stat-value');[total,online,offline,fruits].forEach((v,i)=>vals[i].textContent=v);document.querySelector('#overview .section-count').textContent=total+' contas';document.querySelector('#overview .panel .empty').innerHTML=total?'<strong>'+total+' contas recebidas</strong>Dados atualizados automaticamente pelo scanner.':'<div class="empty-icon">⌁</div><strong>Nenhuma conta por enquanto</strong>Conecte o scanner para começar a receber os dados.';document.querySelector('.side-bottom strong').textContent=online?'Scanner conectado':'Scanner sem sinal';document.querySelector('.top-status').innerHTML='<span class="status-dot"></span> '+(online?'Scanner conectado':'Aguardando scanner')}
 async function loadAccounts(){try{const r=await fetch(SUPABASE_URL+'/rest/v1/bfa_accounts?select=*&order=updated_at.desc',{headers:{apikey:SUPABASE_KEY,Authorization:'Bearer '+SUPABASE_KEY}});if(!r.ok)throw new Error('API '+r.status);const rows=await r.json();accounts=rows.map(x=>({account_id:x.account_id,name:x.name,level:x.level||0,sea:x.sea,beli:x.beli,fragments:x.fragments,race:x.race,fruit:x.fruit,payload:x.payload||{},beli:x.beli,fragments:x.fragments,last_seen:x.last_seen,inventory:Array.isArray(x.inventory)?x.inventory:[],materials:x.materials||[],status:status(x)}));renderOverview();renderCategories();renderFruits()}catch(e){console.warn('Blox Analyzer API:',e)}}
@@ -438,6 +438,7 @@ function renderAccountDirectory(){
  document.querySelectorAll('.inventory-item-art,.race-art-image').forEach(img=>img.addEventListener('error',()=>{
   if(img.dataset.fallback){const next=img.dataset.fallback;img.dataset.fallback='';img.src=next;return}
   if(img.dataset.fallback2){const next=img.dataset.fallback2;img.dataset.fallback2='';img.src=next;return}
+  if(img.dataset.fallback3){const next=img.dataset.fallback3;img.dataset.fallback3='';img.src=next;return}
   img.outerHTML='<div class="inventory-item-art-fallback">✦</div>';
  }));
  document.querySelectorAll('[data-inventory-filter]').forEach(button=>button.addEventListener('click',()=>{
