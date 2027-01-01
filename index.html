@@ -740,8 +740,7 @@ function renderAccountDirectory(){
  directory.innerHTML=rows.map(a=>{
   const r=raceCheck(a);
   const aggregate=(items)=>{const map=new Map();for(const raw of (Array.isArray(items)?items:[])){const x={...raw};const rawName=String(x.name||x.Name||x.displayName||x.itemName||'Item').trim();const normalized=normalizeFruitRecord(rawName);const rawType=String(x.type||'Other');if(["physicalmoveset","moveset"].includes(rawType.toLowerCase())&&!normalized&&fruitSkinNames.has(cleanFruitName(rawName)))continue;const name=normalized?normalized.name:rawName;const type=normalized?'PhysicalMoveset':rawType;const key=(normalized?'fruit':type)+'|'+name.toLowerCase().replace(/\s+/g,' ');const old=map.get(key);if(old){old.quantity=normalized?1:old.quantity+Number(x.quantity??1);if(normalized&&normalized.variant&&!old.variants.includes(normalized.variant))old.variants.push(normalized.variant);if(Number(x.mastery||0)>Number(old.mastery||0))old.mastery=x.mastery;old.equipped=old.equipped||x.equipped}else map.set(key,{...x,name,type,quantity:normalized?1:Number(x.quantity??1),variants:normalized&&normalized.variant?[normalized.variant]:[]})}return [...map.values()].sort(compareInventoryItems)};
-  const excludedUnconfirmedCount=(a.inventory||[]).filter(x=>x.owned!==true&&Number(x.quantity??1)>0).length;
-  const ownershipNotice='<div class="inventory-ownership-verified">Verificação ativa: somente itens com posse confirmada pelo scanner são exibidos. '+excludedUnconfirmedCount+' registro(s) sem confirmação foram ignorados.</div>';
+  const ownershipNotice='';
   const confirmedInventory=(a.inventory||[]).filter(x=>x.owned===true&&Number(x.quantity??1)>0&&invName(x));
   const rawInventory=confirmedInventory.filter(x=>String(x.type||'').toLowerCase()!=='material'&&itemCategory(x)!==null);
   const materialSource=confirmedInventory.filter(x=>String(x.type||'').toLowerCase()==='material').map(x=>({...x,name:invName(x),quantity:Number(x.quantity??1),type:'Material'}));
