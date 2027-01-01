@@ -423,7 +423,7 @@ fruitImages["Dragon West"]="https://static.tradekitsune.com/product/bloxfruits/d
 function fruitArtworkUrl(name){
  const normalized=normalizeFruitRecord(name);
  const key=normalized?.name||String(name||"").trim();
- const file=key==="Dragon East"?"Dragon_East":key==="Dragon West"?"Dragon_West":key.replace(/\\s+/g,"_")+"_Fruit";
+ const file=key==="Dragon East"?"Dragon_East":key==="Dragon West"?"Dragon_West":key.replace(/\s+/g,"_")+"_Fruit";
  return "https://raw.githubusercontent.com/blackxscripts/blox-fruits/main/"+file+".png";
 }
 const imgUrl=n=>fruitArtworkUrl(n);
@@ -448,14 +448,14 @@ function fruitMatches(itemName,fruitName){const a=normalizeFruitRecord(itemName)
 function displayFruitName(s){return normalizeFruitRecord(s)?.name||"—"}
 function hasItem(a,needle){
  const wanted=String(needle||'').trim().toLowerCase();
- return (a.inventory||[]).some(x=>x.owned!==false&&invName(x).toLowerCase().includes(wanted)&&Number(x.quantity??1)>0);
+ return (a.inventory||[]).some(x=>x.owned===true&&invName(x).toLowerCase().includes(wanted)&&Number(x.quantity??1)>0);
 }
 const accountMatchCache=new WeakMap();
 function accountMatchState(a){
  let state=accountMatchCache.get(a);
  if(state)return state;
  const names=(Array.isArray(a.inventory)?a.inventory:[])
-  .filter(x=>x.owned!==false&&Number(x.quantity??1)>0)
+  .filter(x=>x.owned===true&&Number(x.quantity??1)>0)
   .map(x=>invName(x).toLowerCase());
  const checks=[["Godhuman","godhuman"],["Shark Anchor","shark anchor"],["Skull Guitar","skull guitar"],["Cursed Dual Katana (CDK)","cursed dual katana"],["Sanguine Art","sanguine art"]];
  const owned=checks.filter(([,key])=>names.some(name=>name.includes(key))).map(([label])=>label);
@@ -514,7 +514,7 @@ function fruitInventoryForAccount(account){
  };
  for(const item of (account.inventory||[])){
   const type=String(item.type||'').toLowerCase();
-  if(item.owned===false||!['physicalmoveset','moveset','fruit'].includes(type))continue;
+  if(item.owned!==true||!['physicalmoveset','moveset','fruit'].includes(type))continue;
   add(invName(item));
  }
  add(account.fruit);
@@ -523,7 +523,7 @@ function fruitInventoryForAccount(account){
 }
 function fruitDisplayImage(name){
  const src=imgUrl(name);
- const fallback='https://assets.empyreus.site/bloxfruits/fruits/'+(name==='Dragon East'?'East_Dragon':name==='Dragon West'?'West_Dragon':String(name).replace(/\\s+/g,'_'))+'.png';
+ const fallback='https://assets.empyreus.site/bloxfruits/fruits/'+(name==='Dragon East'?'East_Dragon':name==='Dragon West'?'West_Dragon':String(name).replace(/\s+/g,'_'))+'.png';
  return '<img class="fruit-art" loading="lazy" decoding="async" src="'+src+'" data-fallback="'+fallback+'" alt="'+safeText(name)+'">';
 }
 function renderFruits(){
