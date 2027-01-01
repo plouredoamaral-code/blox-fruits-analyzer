@@ -146,6 +146,30 @@ html,body{height:auto;min-height:100%;overflow-x:hidden;overflow-y:auto}
 @media(max-width:900px){.fruit-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:680px){.fruit-page-head{align-items:stretch;flex-direction:column;gap:12px}.fruit-page-head .search{max-width:none}.fruit-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.fruit-card{min-height:142px}.fruit-art,.fruit-art-fallback{width:88px;height:88px;flex-basis:88px}.inventory-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.inventory-item{min-height:170px;padding:9px}.inventory-item-art,.inventory-item-art-fallback{width:92px;height:92px}}
 
+
+.rarity-pill{display:inline-flex;align-items:center;justify-content:center;padding:5px 9px;border:1px solid transparent;border-radius:999px;font-size:10px;font-weight:900;line-height:1;color:#fff;letter-spacing:.02em;text-shadow:0 1px 2px #0007}
+.rarity-common{background:#626d7e;border-color:#8b98aa}
+.rarity-uncommon{background:#1769b9;border-color:#55a1eb}
+.rarity-rare{background:#7040b6;border-color:#a17adf}
+.rarity-legendary{background:#b62f82;border-color:#ec80c4}
+.rarity-mythical{background:#bd2635;border-color:#f36d78}
+.difficulty-pill{display:inline-flex;align-items:center;justify-content:center;padding:5px 9px;border:1px solid transparent;border-radius:999px;font-size:10px;font-weight:900;line-height:1}
+.difficulty-mythical{background:#7c252d;border-color:#d85a68;color:#ffd7db}
+.difficulty-legendary{background:#71304f;border-color:#ca669c;color:#ffe0ef}
+.difficulty-rare{background:#513a82;border-color:#9874d0;color:#eadfff}
+.difficulty-uncommon{background:#1e527d;border-color:#4b96c7;color:#d9f1ff}
+.difficulty-common{background:#4b5668;border-color:#74849b;color:#e3eaf4}
+.inventory-item-meta{gap:6px}
+.inventory-item{overflow:hidden}
+.inventory-filter{position:relative;display:inline-flex;align-items:center;gap:6px}
+.inventory-filter[data-inventory-filter="Frutas"]:before{content:"✦"}
+.inventory-filter[data-inventory-filter="Espadas"]:before{content:"⚔"}
+.inventory-filter[data-inventory-filter="Armas"]:before{content:"⌁"}
+.inventory-filter[data-inventory-filter="Estilos de luta"]:before{content:"✊"}
+.inventory-filter[data-inventory-filter="Acessórios"]:before{content:"◈"}
+.inventory-filter[data-inventory-filter="Materiais"]:before{content:"◆"}
+.inventory-filter[data-inventory-filter="Raças"]:before{content:"♧"}
+
 </style>
 </head>
 <body>
@@ -264,6 +288,14 @@ const materialImages={"Angel Wings":"https://wiki-media.bloxodes.com/994732206/m
 const materialImgUrl=n=>materialImages[n]||'';
 function invName(x){return String(x?.name||x?.Name||x?.displayName||x?.itemName||"").trim()}
 const fruitAliases={"chop":"Blade","chop chop":"Blade","falcon":"Eagle","rumble":"Lightning","barrier":"Creation","paw":"Pain","leopard":"Tiger","soul":"Spirit","revive":"Ghost","door":"Portal","string":"Spider","dragon east":"Dragon","dragon west":"Dragon","dragon north":"Dragon","dragon classic":"Dragon","northern dragon":"Dragon","venom crawler":"Venom","crawler venom":"Venom","venom hydra":"Venom","hydra venom":"Venom","venom (crawler)":"Venom","north dragon":"Dragon","dragon (north)":"Dragon","frostbound dragon":"Dragon","dragon fruit east":"Dragon","dragon fruit west":"Dragon","dragon fruit north":"Dragon","bluesteel rocket":"Rocket","moonstone ice":"Ice","sundown dark":"Dark","daydream portal":"Portal","snow leopard tiger":"Tiger","ravenous venom":"Venom","requiem eagle":"Eagle"};
+const weaponIcons={"Cutlass":"https://bloxdex.gg/media/e/18887/4d9e6f095722fe19-128.webp","Dual Katana":"https://bloxdex.gg/media/e/18888/dd2e1c87dd170984-128.webp","Katana":"https://bloxdex.gg/media/e/18886/4ba26118e925d2b3-128.webp","Fishing Trophy":"https://bloxdex.gg/media/e/18931/bad54588454fcf2b-128.webp","Iron Mace":"https://bloxdex.gg/media/e/18889/7d8534a2edd7a304-128.webp","Shark Saw":"https://bloxdex.gg/media/e/18874/bf3fe5891c403322-128.webp","Triple Katana":"https://bloxdex.gg/media/e/18890/1e918205566be440-128.webp","Twin Hooks":"https://bloxdex.gg/media/e/18915/4bdcdec13c3891a0-128.webp","Dragon Trident":"https://bloxdex.gg/media/e/18909/7110a5a24a10562d-128.webp","Dual-Headed Blade":"https://bloxdex.gg/media/e/18892/e739360a0879396c-128.webp","Flail":"https://bloxdex.gg/media/e/18927/09fb324169ffa872-128.webp","Gravity Blade":"https://bloxdex.gg/media/e/18896/4c93525c182a7549-128.webp","Longsword":"https://bloxdex.gg/media/e/18885/5b82132a1be03003-128.webp","Pipe":"https://bloxdex.gg/media/e/18891/35eb98e3c94b44d6-128.webp","Soul Cane":"https://bloxdex.gg/media/e/18893/d1746a2283ae4539-128.webp","Trident":"https://bloxdex.gg/media/e/18895/157755869cc2c301-128.webp","Wardens Sword":"https://bloxdex.gg/media/e/18875/39e28058489cb50a-128.webp","Bisento":"https://bloxdex.gg/media/e/18894/ba1dd654b8737a95-128.webp","Buddy Sword":"https://bloxdex.gg/media/e/18919/f1fbb039253b7e38-128.webp","Canvander":"https://bloxdex.gg/media/e/18916/0923415f01661133-128.webp","Dark Dagger":"https://bloxdex.gg/media/e/18913/6d658c45b13cadcd-128.webp","Dragonheart":"https://bloxdex.gg/media/e/18926/efa7af70ad89a466-128.webp","Fox Lamp":"https://bloxdex.gg/media/e/18924/72a91ac9a434d54b-128.webp","Koko":"https://bloxdex.gg/media/e/18884/091da89e4bfea0c8-128.webp","Midnight Blade":"https://bloxdex.gg/media/e/18900/ffcca4695423fa5a-128.webp","Oroshi":"https://bloxdex.gg/media/e/18882/1aebcff304c1ef2b-128.webp","Pole (1st Form)":"https://bloxdex.gg/media/e/18877/531e81d5d808f9f8-128.webp","Pole (2nd Form)":"https://bloxdex.gg/media/e/18908/938cca3f582fb0dd-128.webp","Rengoku":"https://bloxdex.gg/media/e/18906/2ac9bb7416a43377-128.webp","Saber":"https://bloxdex.gg/media/e/18876/3a712e837770c4cd-128.webp","Saishi":"https://bloxdex.gg/media/e/18880/2b3aaf92b47c2d16-128.webp","Shark Anchor":"https://bloxdex.gg/media/e/18923/02fcd1f60f5bd5a8-128.webp","Shizu":"https://bloxdex.gg/media/e/18881/0076e8f3a62c32ef-128.webp","Spikey Trident":"https://bloxdex.gg/media/e/18920/727260388ebe1b8e-128.webp","Tushita":"https://bloxdex.gg/media/e/18917/a7adebec0cffe97d-128.webp","Yama":"https://bloxdex.gg/media/e/18912/7f8ac8ee539ba670-128.webp","Cursed Dual Katana":"https://bloxdex.gg/media/e/18921/7a97e67da326d7c9-128.webp","Dark Blade":"https://bloxdex.gg/media/e/18878/839f479b5d237d1d-128.webp","Dog Blade":"https://bloxdex.gg/media/e/18932/f93c9ba8e4452a04-128.webp","Hallow Scythe":"https://bloxdex.gg/media/e/18918/f33a4d4e457e7225-128.webp","True Triple Katana":"https://bloxdex.gg/media/e/18883/7c18cc4e7b3ae473-128.webp","Slingshot":"https://bloxdex.gg/media/e/18903/810b1d0dd2428993-128.webp","Flintlock":"https://bloxdex.gg/media/e/18905/a59a192c481644bc-128.webp","Musket":"https://bloxdex.gg/media/e/18904/ec4aadfcf65f1131-128.webp","Acidum Rifle":"https://bloxdex.gg/media/e/18898/1f223ad1d0b8fe50-128.webp","Bizarre Revolver":"https://bloxdex.gg/media/e/18930/2286b1b069a003c2-128.webp","Bizarre Rifle":"https://bloxdex.gg/media/e/18901/72f6440411082902-128.webp","Cannon":"https://bloxdex.gg/media/e/18902/cd8a2f88277689af-128.webp","Dual Flintlock":"https://bloxdex.gg/media/e/18925/8c5dda127b46e897-128.webp","Magma Blaster":"https://bloxdex.gg/media/e/18929/4144e418731ccc84-128.webp","Refined Flintlock":"https://bloxdex.gg/media/e/18910/c695d3dfe8787201-128.webp","Refined Musket":"https://bloxdex.gg/media/e/18897/852cfdda625868de-128.webp","Refined Slingshot":"https://bloxdex.gg/media/e/18911/03afae12c7402902-128.webp","Bazooka":"https://bloxdex.gg/media/e/18899/d9b78155bef0f20e-128.webp","Dragonstorm":"https://bloxdex.gg/media/e/18928/5167d477e4d4bf62-128.webp","Kabucha":"https://bloxdex.gg/media/e/18879/dad86410cd2b6b6f-128.webp","Venom Bow":"https://bloxdex.gg/media/e/18914/135b1f018e8776ee-128.webp","Skull Guitar":"https://image-proxy.bo3.gg/uploads/news/471887/title_image/webp-dc4263aef999f18bdce9c04024d59a82.webp.webp?h=624&w=1248"};
+const weaponRarities={"Cutlass":"Common","Dual Katana":"Common","Katana":"Common","Fishing Trophy":"Uncommon","Iron Mace":"Uncommon","Shark Saw":"Uncommon","Triple Katana":"Uncommon","Twin Hooks":"Uncommon","Dragon Trident":"Rare","Dual-Headed Blade":"Rare","Flail":"Rare","Gravity Blade":"Rare","Longsword":"Rare","Pipe":"Rare","Soul Cane":"Rare","Trident":"Rare","Wardens Sword":"Rare","Bisento":"Legendary","Buddy Sword":"Legendary","Canvander":"Legendary","Dark Dagger":"Legendary","Dragonheart":"Legendary","Fox Lamp":"Legendary","Koko":"Legendary","Midnight Blade":"Legendary","Oroshi":"Legendary","Pole (1st Form)":"Legendary","Pole (2nd Form)":"Legendary","Rengoku":"Legendary","Saber":"Legendary","Saishi":"Legendary","Shark Anchor":"Legendary","Shizu":"Legendary","Spikey Trident":"Legendary","Tushita":"Legendary","Yama":"Legendary","Cursed Dual Katana":"Mythical","Dark Blade":"Mythical","Dog Blade":"Mythical","Hallow Scythe":"Mythical","True Triple Katana":"Mythical","Slingshot":"Common","Flintlock":"Uncommon","Musket":"Uncommon","Acidum Rifle":"Rare","Bizarre Revolver":"Rare","Bizarre Rifle":"Rare","Cannon":"Rare","Dual Flintlock":"Rare","Magma Blaster":"Rare","Refined Flintlock":"Rare","Refined Musket":"Rare","Refined Slingshot":"Rare","Bazooka":"Legendary","Dragonstorm":"Legendary","Kabucha":"Legendary","Venom Bow":"Legendary","Skull Guitar":"Mythical"};
+const styleImages={"Advanced Combat":"https://bloxfruitsninja.com/_astro/advanced-combat.QB7aUCmD_14EnVY.webp","Combat":"https://bloxfruitsninja.com/_astro/combat.CLUxNKai_CdA0y.webp","Dark Step":"https://bloxfruitsninja.com/_astro/dark-step.l-YahaNv_2h0C3n.webp","Death Step":"https://bloxfruitsninja.com/_astro/fighting-death-step-cover.q4OfIUTm_Z1Y4XVK.webp","Dragon Breath":"https://bloxfruitsninja.com/_astro/dragon-breath.BGz_S1bM_eAIUH.webp","Dragon Talon":"https://bloxfruitsninja.com/_astro/fighting-dragon-talon-cover.Dpsqzwo4_wU6Ih.webp","Electric Claw":"https://bloxfruitsninja.com/_astro/fighting-electric-claw-cover.G8M0FRjL_202P0B.webp","Electric":"https://bloxfruitsninja.com/_astro/electric-fighting-style.C0uA7WHj_Z2lupCf.webp","Godhuman":"https://bloxfruitsninja.com/_astro/fighting-godhuman-cover._hmwjwA7_ZG5UY1.webp","Sanguine Art":"https://bloxfruitswiki.org/wiki/_assets/img/5746270cde4565cb8f3294d9137eb59c.webp","Sharkman Karate":"https://bloxfruitsninja.com/_astro/fighting-sharkman-karate-cover.R4cLBhR8_Z20SH2h.webp","Superhuman":"https://bloxfruitsninja.com/_astro/fighting-superhuman-cover.DXIGK3lT_Z2fFdT7.webp","Water Kung Fu":"https://bloxfruitsninja.com/_astro/water-kung-fu.BoCyT38Q_E4zox.webp"};
+const styleOrder=["Sanguine Art","Godhuman","Advanced Combat","Electric Claw","Dragon Talon","Sharkman Karate","Death Step","Superhuman","Dragon Breath","Water Kung Fu","Electric","Dark Step","Combat"];
+const styleDifficulty={"Sanguine Art":{"label":"Extrema","tier":"mythical"},"Godhuman":{"label":"Extrema","tier":"mythical"},"Advanced Combat":{"label":"Extrema","tier":"mythical"},"Electric Claw":{"label":"Muito alta","tier":"legendary"},"Dragon Talon":{"label":"Muito alta","tier":"legendary"},"Sharkman Karate":{"label":"Alta","tier":"rare"},"Death Step":{"label":"Alta","tier":"rare"},"Superhuman":{"label":"Alta","tier":"rare"},"Dragon Breath":{"label":"Média","tier":"uncommon"},"Water Kung Fu":{"label":"Baixa","tier":"uncommon"},"Electric":{"label":"Baixa","tier":"uncommon"},"Dark Step":{"label":"Inicial","tier":"common"},"Combat":{"label":"Padrão","tier":"common"}};
+const raceImages={"Human":"https://bloxfruitsninja.com/_astro/race-base-human-art.D--lHkZ0_ZBCHnV.webp","Rabbit":"https://bloxfruitsninja.com/_astro/race-base-rabbit-art.hPc4zAfK_Z11eBHH.webp","Shark":"https://bloxfruitsninja.com/_astro/race-base-shark-art.BBpcgFok_QxyPp.webp","Angel":"https://bloxfruitsninja.com/_astro/race-base-angel-art.CATIjGgt_Z78bBf.webp","Ghoul":"https://bloxfruitsninja.com/_astro/race-special-ghoul-icon.C5Pqi62f_1lnq71.webp","Cyborg":"https://bloxfruitsninja.com/_astro/race-special-cyborg-icon.D_OVD30A_1n94O5.webp","Draco":"https://bloxfruitsninja.com/_astro/race-special-draco-icon.vkw2sjNE_Z1ULEel.webp"};
+const rarityRank={"Mythical":0,"Legendary":1,"Rare":2,"Uncommon":3,"Common":4};
+const raceOrder=["Human","Rabbit","Shark","Angel","Ghoul","Cyborg","Draco"];
 function cleanFruitName(s){return String(s||"").toLowerCase().replace(/\(classic\)/g,"").replace(/\bfruit\b/g,"").replace(/[()]/g," ").replace(/[^a-z0-9]+/g," ").trim().replace(/\s+/g," ")}
 function canonicalFruitName(s){const key=cleanFruitName(s);return fruitAliases[key]||fruitAliases[key.replace(/\s+(east|west|north)$/,"")]||String(s||"").trim()}
 function fruitMatches(itemName,fruitName){return cleanFruitName(canonicalFruitName(itemName))===cleanFruitName(canonicalFruitName(fruitName))}
@@ -278,10 +310,10 @@ function status(a){return Date.now()-new Date(a.last_seen).getTime()<25000?'Onli
 function renderFruits(){
  const q=(document.getElementById('fruitSearch').value||'').toLowerCase();
  const rows=[...fruitCatalog].sort((a,b)=>b[2]-a[2]||a[0].localeCompare(b[0])).filter(([name])=>name.toLowerCase().includes(q));
- document.getElementById('fruitGrid').innerHTML=rows.map(([name])=>{
+ document.getElementById('fruitGrid').innerHTML=rows.map(([name,rarity])=>{
   const primary=imgUrl(name),fallback=bffrFruitImage(name),fallback2=bffrCardImage(name);
   const image='<img class="fruit-art" loading="lazy" src="'+primary+'" data-fallback="'+fallback+'" data-fallback2="'+fallback2+'" alt="'+safeText(name)+'" onerror="if(this.dataset.fallback){this.src=this.dataset.fallback;this.dataset.fallback=\'\'}else if(this.dataset.fallback2){this.src=this.dataset.fallback2;this.dataset.fallback2=\'\'}else{this.outerHTML=\'<div class=&quot;fruit-art-fallback&quot;>✦</div>\'}">';
-  return '<article class="fruit-card">'+image+'<div class="fruit-name">'+safeText(name)+'</div></article>';
+  return '<article class="fruit-card">'+image+'<div class="fruit-name">'+safeText(name)+'</div><span class="rarity-pill rarity-'+rarity.toLowerCase()+'">'+rarity+'</span></article>';
  }).join('');
 }
 function renderOverview(){const total=accounts.length,online=accounts.filter(a=>status(a)==='Online').length,offline=total-online,fruits=fruitCatalog.filter(([n])=>accounts.some(a=>(a.inventory||[]).some(x=>fruitMatches(invName(x),n)))).length;const vals=document.querySelectorAll('#overview .stat-value');[total,online,offline,fruits].forEach((v,i)=>vals[i].textContent=v);document.querySelector('#overview .section-count').textContent=total+' contas';document.querySelector('#overview .panel .empty').innerHTML=total?'<strong>'+total+' contas recebidas</strong>Dados atualizados automaticamente pelo scanner.':'<div class="empty-icon">⌁</div><strong>Nenhuma conta por enquanto</strong>Conecte o scanner para começar a receber os dados.';document.querySelector('.side-bottom strong').textContent=online?'Scanner conectado':'Scanner sem sinal';document.querySelector('.top-status').innerHTML='<span class="status-dot"></span> '+(online?'Scanner conectado':'Aguardando scanner')}
@@ -302,11 +334,9 @@ function itemCategory(item){
  if(type==='physicalmoveset')return 'Frutas';
  if(type==='accessory')return 'Acessórios';
  if(type==='race')return 'Raças';
- if(type==='bait')return 'Iscas';
- if(type==='rod')return 'Equipamentos';
  if(type==='moveset'){
   const styles=['combat','advanced combat','dark step','electric','electro','water kung fu','fishman karate','dragon breath','superhuman','death step','electric claw','dragon talon','godhuman','sharkman karate','sanguine art'];
-  const guns=['acidum rifle','bazooka','bizarre revolver','cannon','dragonstorm','dual flintlock','flintlock','kabucha','magma blaster','musket','refined slingshot','slingshot','venom bow','skull guitar','soul guitar'];
+  const guns=['acidum rifle','bazooka','bizarre revolver','bizarre rifle','cannon','dragonstorm','dual flintlock','flintlock','kabucha','magma blaster','musket','refined flintlock','refined musket','refined slingshot','slingshot','venom bow','skull guitar','soul guitar'];
   if(styles.includes(name))return 'Estilos de luta';
   if(guns.includes(name))return 'Armas';
   if(fruitCatalog.some(([fruitName])=>fruitMatches(name,fruitName)))return null;
@@ -314,18 +344,51 @@ function itemCategory(item){
  }
  return null;
 }
+function itemRarity(item){
+ const name=String(item.name||'');
+ if(item.type==='PhysicalMoveset')return fruitCatalog.find(([n])=>fruitMatches(name,n))?.[1]||null;
+ if(item.type==='Moveset'&&itemCategory(item)==='Armas')return weaponRarities[name]||weaponRarities[name==='Soul Guitar'?'Skull Guitar':name]||null;
+ if(item.type==='Moveset'&&itemCategory(item)==='Espadas')return weaponRarities[name]||null;
+ return null;
+}
+function itemDifficulty(item){
+ const name=String(item.name||'');
+ return item.type==='Moveset'&&itemCategory(item)==='Estilos de luta'?(styleDifficulty[name]||null):null;
+}
+function itemSortValue(item){
+ const category=itemCategory(item),name=String(item.name||'');
+ if(category==='Frutas')return -(fruitCatalog.find(([n])=>fruitMatches(name,n))?.[2]||0);
+ if(category==='Estilos de luta'){const i=styleOrder.indexOf(name);return i<0?999:i}
+ if(category==='Espadas'||category==='Armas'){const rarity=itemRarity(item);return rarityRank[rarity]??99}
+ if(category==='Raças'){const i=raceOrder.indexOf(name);return i<0?999:i}
+ return 0;
+}
+function compareInventoryItems(a,b){
+ const categories=['Frutas','Espadas','Armas','Estilos de luta','Acessórios','Materiais','Raças'];
+ const ca=itemCategory(a),cb=itemCategory(b);
+ if(ca!==cb)return categories.indexOf(ca)-categories.indexOf(cb);
+ const va=itemSortValue(a),vb=itemSortValue(b);
+ if(va!==vb)return va-vb;
+ return String(a.name||'').localeCompare(String(b.name||''));
+}
 function inventoryImage(item){
  const name=String(item.name||'');
  if(item.type==='Material')return materialImgUrl(name)||bffrCardImage(name);
  if(item.type==='PhysicalMoveset')return imgUrl(canonicalFruitName(name))||bffrFruitImage(canonicalFruitName(name));
- if(item.type==='Moveset'&&fruitCatalog.some(([fruitName])=>fruitMatches(name,fruitName)))return imgUrl(canonicalFruitName(name))||bffrFruitImage(canonicalFruitName(name));
+ if(item.type==='Race')return raceImages[name]||bffrCardImage(name);
+ if(item.type==='Moveset'){
+  if(styleImages[name])return styleImages[name];
+  if(weaponIcons[name])return weaponIcons[name];
+  if(name==='Soul Guitar')return weaponIcons['Skull Guitar'];
+  if(fruitCatalog.some(([fruitName])=>fruitMatches(name,fruitName)))return imgUrl(canonicalFruitName(name))||bffrFruitImage(canonicalFruitName(name));
+ }
  return bffrCardImage(name);
 }
 function inventoryImageFallback(item){
  const name=String(item.name||'');
  if(item.type==='Material')return bffrCardImage(name);
  if(item.type==='PhysicalMoveset'||(item.type==='Moveset'&&fruitCatalog.some(([fruitName])=>fruitMatches(name,fruitName))))return bffrFruitImage(canonicalFruitName(name));
- return 'https://blox-fruits.fandom.com/wiki/Special:FilePath/'+encodeURIComponent(name.replaceAll(' ','_'))+'?width=240';
+ return bffrCardImage(name);
 }
 function inventoryDetails(item){
  const parts=[];
@@ -350,17 +413,17 @@ function renderAccountDirectory(){
  const rows=visible.filter(a=>(filter==='all'||status(a).toLowerCase()===filter)&&(a.name+' '+a.account_id).toLowerCase().includes(q));
  document.getElementById('accountDirectory').innerHTML=rows.map(a=>{
   const r=raceCheck(a);
-  const aggregate=(items)=>{const map=new Map();for(const raw of (Array.isArray(items)?items:[])){const x={...raw};const rawName=String(x.name||x.Name||x.displayName||x.itemName||'Item').trim();const fruit=x.type==='PhysicalMoveset'?fruitCatalog.find(([n])=>fruitMatches(rawName,n)):null;const name=fruit?fruit[0]:rawName;const type=String(x.type||'Other');const key=type+'|'+name.toLowerCase().replace(/\s+/g,' ');const old=map.get(key);if(old){old.quantity+=Number(x.quantity??1);if(Number(x.mastery||0)>Number(old.mastery||0))old.mastery=x.mastery;old.equipped=old.equipped||x.equipped}else map.set(key,{...x,name,type,quantity:Number(x.quantity??1)})}return [...map.values()].sort((x,y)=>x.name.localeCompare(y.name))};
+  const aggregate=(items)=>{const map=new Map();for(const raw of (Array.isArray(items)?items:[])){const x={...raw};const rawName=String(x.name||x.Name||x.displayName||x.itemName||'Item').trim();const fruit=x.type==='PhysicalMoveset'?fruitCatalog.find(([n])=>fruitMatches(rawName,n)):null;const name=fruit?fruit[0]:rawName;const type=String(x.type||'Other');const key=type+'|'+name.toLowerCase().replace(/\s+/g,' ');const old=map.get(key);if(old){old.quantity+=Number(x.quantity??1);if(Number(x.mastery||0)>Number(old.mastery||0))old.mastery=x.mastery;old.equipped=old.equipped||x.equipped}else map.set(key,{...x,name,type,quantity:Number(x.quantity??1)})}return [...map.values()].sort(compareInventoryItems)};
   const rawInventory=(a.inventory||[]).filter(x=>x.type!=='Material'&&x.owned!==false&&itemCategory(x)!==null);
   const materialSource=(Array.isArray(a.materials)&&a.materials.length?a.materials:(a.inventory||[]).filter(x=>x.type==='Material')).map(x=>({...x,type:'Material'}));
   const inventoryRows=aggregate([...rawInventory,...materialSource]).filter(x=>itemCategory(x)!==null);
-  const categoryOrder=['Frutas','Espadas','Armas','Estilos de luta','Acessórios','Materiais','Equipamentos','Iscas','Raças'];
+  const categoryOrder=['Frutas','Espadas','Armas','Estilos de luta','Acessórios','Materiais','Raças'];
   const categoryCounts=categoryOrder.filter(name=>inventoryRows.some(item=>itemCategory(item)===name));
   const activeCategory=categoryCounts.includes('Frutas')?'Frutas':categoryCounts[0];
   const cards=inventoryRows.map((item,index)=>{
    const src=inventoryImage(item),qty=Number(item.quantity??1),mastery=item.mastery===undefined||item.mastery===null?null:Number(item.mastery);
-   const fallback=inventoryImageFallback(item),isMaterial=item.type==='Material',isFruit=item.type==='PhysicalMoveset'||(item.type==='Moveset'&&fruitCatalog.some(([fruitName])=>fruitMatches(item.name,fruitName))),fallback2=isMaterial?'https://blox-fruits.fandom.com/wiki/Special:FilePath/'+encodeURIComponent(String(item.name||'').replaceAll(' ','_'))+'?width=240':(isFruit?bffrCardImage(canonicalFruitName(item.name)):'');const img=src?'<img class="inventory-item-art" loading="lazy" src="'+src+'" data-fallback="'+fallback+'" data-fallback2="'+fallback2+'" alt="'+safeText(item.name)+'" onerror="if(this.dataset.fallback){this.src=this.dataset.fallback;this.dataset.fallback=\'\'}else if(this.dataset.fallback2){this.src=this.dataset.fallback2;this.dataset.fallback2=\'\'}else{this.outerHTML=\'<div class=&quot;inventory-item-art-fallback&quot;>✦</div>\'}">':'<div class="inventory-item-art-fallback">✦</div>';
-   const chips='<span class="inventory-chip">'+safeText(itemCategory(item))+'</span>'+((qty>1||item.type==='Material')?'<span class="inventory-chip">×'+qty.toLocaleString('pt-BR')+'</span>':'')+(mastery!==null&&Number.isFinite(mastery)?'<span class="inventory-chip mastery">Maestria '+mastery.toLocaleString('pt-BR')+'</span>':'')+(item.equipped?'<span class="inventory-chip equipped">Equipado</span>':'');
+   const fallback=inventoryImageFallback(item),isMaterial=item.type==='Material',isFruit=item.type==='PhysicalMoveset'||(item.type==='Moveset'&&fruitCatalog.some(([fruitName])=>fruitMatches(item.name,fruitName))),fallback2=isMaterial?'https://blox-fruits.fandom.com/wiki/Special:FilePath/'+encodeURIComponent(String(item.name||'').replaceAll(' ','_'))+'?width=240':(isFruit?bffrCardImage(canonicalFruitName(item.name)):'https://blox-fruits.fandom.com/wiki/Special:FilePath/'+encodeURIComponent(String(item.name||'').replaceAll(' ','_'))+'?width=240');const img=src?'<img class="inventory-item-art" loading="lazy" src="'+src+'" data-fallback="'+fallback+'" data-fallback2="'+fallback2+'" alt="'+safeText(item.name)+'">':'<div class="inventory-item-art-fallback">✦</div>';
+   const rarity=itemRarity(item),difficulty=itemDifficulty(item);const chips=(rarity?'<span class="rarity-pill rarity-'+rarity.toLowerCase()+'">'+rarity+'</span>':'')+(difficulty?'<span class="difficulty-pill difficulty-'+difficulty.tier+'">'+difficulty.label+'</span>':'')+((qty>1||item.type==='Material')?'<span class="inventory-chip">×'+qty.toLocaleString('pt-BR')+'</span>':'')+(mastery!==null&&Number.isFinite(mastery)?'<span class="inventory-chip mastery">Maestria '+mastery.toLocaleString('pt-BR')+'</span>':'')+(item.equipped?'<span class="inventory-chip equipped">Equipado</span>':'')+(item.type==='Race'&&item.evolution!==undefined?'<span class="inventory-chip">V'+safeText(item.evolution)+'</span>':'');
    return '<article class="inventory-item'+(itemCategory(item)===activeCategory?'':' hidden')+'" data-inventory-category="'+safeText(itemCategory(item))+'">'+img+'<div class="inventory-item-name">'+safeText(item.name)+'</div><div class="inventory-item-meta">'+chips+'</div><details><summary>Detalhes</summary><p>'+safeText(inventoryDetails(item))+'<br>ID: '+safeText(item.id||'—')+' · Tipo: '+safeText(item.type||'—')+'</p></details></article>';
   }).join('');
   const filters=categoryCounts;
@@ -369,6 +432,11 @@ function renderAccountDirectory(){
   const raceProgress=r.full?'V4 completa':r.trials!==null?'Faltam '+r.trials+' trials':'Progresso não confirmado';
   return '<article class="account-card"><div class="account-card-top"><div><h3>'+safeText(a.name)+'</h3><div class="account-id">ID '+safeText(a.account_id)+'</div></div><span class="account-status '+(status(a)==='Online'?'is-online':'is-offline')+'">'+status(a)+'</span></div><div class="account-summary"><span><b>Level</b>'+Number(a.level).toLocaleString('pt-BR')+'</span><span><b>Sea</b>'+safeText(a.sea||'—')+'</span><span><b>Raça</b>'+safeText(r.name)+'</span><span><b>Fruta</b>'+safeText(displayFruitName(a.fruit||'—'))+'</span></div><details class="account-details"><summary>Perfil completo da conta</summary><div class="detail-grid"><div><b>Beli</b>'+Number(a.beli||0).toLocaleString('pt-BR')+'</div><div><b>Fragments</b>'+Number(a.fragments||0).toLocaleString('pt-BR')+'</div><div><b>Itens</b>'+inventoryRows.length+'</div><div><b>Materiais</b>'+inventoryRows.filter(x=>x.type==='Material').length+'</div><div><b>Último sinal</b>'+new Date(a.last_seen).toLocaleString('pt-BR')+'</div></div><div class="race-warning"><strong>'+raceTitle+'</strong><p>'+raceProgress+'</p><small>'+safeText(r.raw)+'</small></div><section class="inventory-browser"><div class="inventory-browser-head"><h4>Inventário</h4><span>'+inventoryRows.length+' itens · '+categoryCounts.length+' categorias</span></div><div class="inventory-filters">'+filterHtml+'</div><div class="inventory-grid">'+(cards||'<div class="inventory-empty">Nenhum item recebido.</div>')+'</div></section></details>'+(status(a)==='Offline'?'<button class="remove-account" data-remove="'+safeText(a.account_id)+'">Remover desta lista</button>':'<span class="remove-hint">Remoção disponível quando offline.</span>')+'</article>';
  }).join('')||'<div class="panel empty"><strong>Nenhuma conta encontrada</strong>Altere a pesquisa ou o filtro.</div>';
+ document.querySelectorAll('.inventory-item-art').forEach(img=>img.addEventListener('error',()=>{
+  if(img.dataset.fallback){const next=img.dataset.fallback;img.dataset.fallback='';img.src=next;return}
+  if(img.dataset.fallback2){const next=img.dataset.fallback2;img.dataset.fallback2='';img.src=next;return}
+  img.outerHTML='<div class="inventory-item-art-fallback">✦</div>';
+ }));
  document.querySelectorAll('[data-inventory-filter]').forEach(button=>button.addEventListener('click',()=>{
   const card=button.closest('.account-card');if(!card)return;
   card.querySelectorAll('[data-inventory-filter]').forEach(x=>x.classList.toggle('active',x===button));
