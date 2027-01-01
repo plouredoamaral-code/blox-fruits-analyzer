@@ -43,6 +43,31 @@
 @media(max-width:800px){.fruit-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:680px){.main{padding:17px 12px 28px}.hero{padding:16px}.stats{gap:7px}.stat{padding:11px}.fruit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
+
+/* Navegação fixa e áreas de rolagem independentes */
+html,body{height:100%;overflow:hidden}
+.app{height:100dvh;min-height:0;overflow:hidden;display:flex}
+.sidebar{position:fixed;inset:0 auto 0 0;height:100dvh;width:252px;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;z-index:30}
+.sidebar .nav{min-height:0}
+.main{height:100dvh;min-height:0;min-width:0;width:auto;max-width:none;flex:1;margin:0 0 0 252px;overflow-y:auto;overflow-x:auto;overscroll-behavior:contain;scrollbar-gutter:stable;padding:25px clamp(18px,4vw,54px) 48px}
+.main::-webkit-scrollbar,.sidebar::-webkit-scrollbar,.table-wrap::-webkit-scrollbar,.nav::-webkit-scrollbar{width:9px;height:9px}
+.main::-webkit-scrollbar-track,.sidebar::-webkit-scrollbar-track,.table-wrap::-webkit-scrollbar-track,.nav::-webkit-scrollbar-track{background:#090f19;border-radius:10px}
+.main::-webkit-scrollbar-thumb,.sidebar::-webkit-scrollbar-thumb,.table-wrap::-webkit-scrollbar-thumb,.nav::-webkit-scrollbar-thumb{background:#344965;border:2px solid #090f19;border-radius:10px}
+.main::-webkit-scrollbar-thumb:hover,.sidebar::-webkit-scrollbar-thumb:hover,.table-wrap::-webkit-scrollbar-thumb:hover{background:#6488b5}
+.main,.sidebar,.table-wrap{scrollbar-width:thin;scrollbar-color:#344965 #090f19}
+.table-wrap{max-width:100%;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-gutter:stable}
+.table{min-width:680px}
+@media(max-width:900px){.sidebar{width:215px}.main{margin-left:215px;width:calc(100% - 215px)}}
+@media(max-width:680px){
+ html,body{height:auto;min-height:100%;overflow:auto}
+ .app{height:auto;min-height:100dvh;overflow:visible;display:block}
+ .sidebar{position:sticky;top:0;inset:auto;width:100%;height:auto;max-height:none;overflow:visible;padding:15px 14px 12px;z-index:40;backdrop-filter:blur(18px);background:#0a101bf2}
+ .main{height:auto;min-height:calc(100dvh - 110px);width:100%;margin:0;overflow:visible;padding:22px 14px 38px}
+ .nav{overflow-x:auto;overflow-y:hidden;white-space:nowrap;padding-bottom:3px}
+ .nav::-webkit-scrollbar{height:5px}
+ .nav button{flex:0 0 auto}
+}
+
 </style>
 </head>
 <body>
