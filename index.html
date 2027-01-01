@@ -634,12 +634,25 @@ function compareInventoryItems(a,b){
  return String(a.name||'').localeCompare(String(b.name||''));
 }
 function itemLegacyImage(item){const name=String(item.name||"");const type=String(item.type||"").toLowerCase();if(type==="material")return materialImgUrl(name);if(type==="race")return raceImages[name]||"";if(type==="physicalmoveset"||normalizeFruitRecord(name))return imgUrl(normalizeFruitRecord(name)?.name||name)||"";if(styleImages[name])return styleImages[name];if(weaponIcons[name])return weaponIcons[name];if(name==="Soul Guitar")return weaponIcons["Skull Guitar"];return ""}
+const verifiedSeasonalAssetImages={
+ 'Candy':'https://bffr.fr/wiki/assets/img/candy/card-400.webp',
+ 'Christmas Ornament':'https://bffr.fr/wiki/assets/img/christmas-ornament/card-400.webp',
+ 'Christmas Stocking':'https://bffr.fr/wiki/assets/img/christmas-stocking/card-400.webp',
+ 'Elf Hat':'https://bffr.fr/wiki/assets/img/elf-hat/card-400.webp',
+ 'Frosty Helmet':'https://bffr.fr/wiki/assets/img/frosty-helmet/card-400.webp',
+ 'Gingerbread Crown':'https://bffr.fr/wiki/assets/img/gingerbread-crown/card-400.webp',
+ 'Holiday Cloak':'https://bffr.fr/wiki/assets/img/holiday-cloak/card-400.webp',
+ 'Krampus Antlers Crown':'https://bffr.fr/wiki/assets/img/krampus-antlers-crown/card-400.webp',
+ 'Peppermint Helmet':'https://bffr.fr/wiki/assets/img/peppermint-helmet/card-400.webp',
+ 'Red Ribbon':'https://bffr.fr/wiki/assets/img/red-ribbon/card-400.webp',
+ 'Santa Hat':'https://bffr.fr/wiki/assets/img/santa-hat/card-400.webp',
+ 'Skull Guitar':'https://bffr.fr/wiki/assets/img/skull-guitar/card-400.webp',
+ 'Soul Guitar':'https://bffr.fr/wiki/assets/img/skull-guitar/card-400.webp'
+};
 function inventoryImage(item){
  const name=String(item.name||'').trim(),type=String(item.type||'').toLowerCase(),fruit=normalizeFruitRecord(name),category=itemCategory(item);
  const styleKey=Object.keys(styleImages).find(k=>k.toLowerCase()===name.toLowerCase());
- if(name==='Skull Guitar'||name==='Soul Guitar')return 'https://bloxfruitswiki.org/wiki/Special:FilePath/Skull_Guitar.png?width=400';
- if(name==='Christmas Stocking')return 'https://bffr.fr/wiki/assets/img/christmas-stocking/card-400.webp';
-  if(name==='Christmas Ornament')return 'https://bffr.fr/wiki/assets/img/christmas-ornament/card-400.webp';
+ if(verifiedSeasonalAssetImages[name])return verifiedSeasonalAssetImages[name];
  if(type==='material')return bffrCardImage(name);
  if(type==='race')return bffrCardImage(name);
  if(type==='accessory'||type==='wear'||category==='Acessórios')return bffrCardImage(name);
@@ -650,8 +663,7 @@ function inventoryImage(item){
 }
 function inventoryImageFallback(item){
  const name=String(item.name||'').trim(),cat=itemCategory(item),type=String(item.type||'').toLowerCase();
- if(name==='Christmas Stocking'||name==='Christmas Ornament')return '';
-  if(name==='Skull Guitar'||name==='Soul Guitar')return '';
+ if(verifiedSeasonalAssetImages[name])return '';
  if(cat==='Materiais'||type==='material')return materialImgUrl(name)||itemLegacyImage(item)||'';
  if(cat==='Acessórios')return accessoryImages[name]||itemLegacyImage(item)||'';
  if(cat==='Espadas'||cat==='Armas')return weaponIcons[name]||itemLegacyImage(item)||'';
